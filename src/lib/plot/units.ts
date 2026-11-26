@@ -111,13 +111,13 @@ export function assessPlotUnits(
 			index
 		}));
 
-    // Build tag-to-axis lookup.
-    for (const axis of axes) {
-        for (const tag of axis.tags) {
-            tagToAxisIndex[tag] = axis.index;
-        }
-    }
-        
+	// Build tag-to-axis lookup.
+	for (const axis of axes) {
+		for (const tag of axis.tags) {
+			tagToAxisIndex[tag] = axis.index;
+		}
+	}
+
 	return {
 		axes,
 		tagToAxisIndex,
