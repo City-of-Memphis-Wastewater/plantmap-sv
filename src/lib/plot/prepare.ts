@@ -29,13 +29,15 @@ export async function preparePlot(
 	const metadata = await eds.getRegex(options.tags);
 	const units = assessPlotUnits(options.tags, metadata);
 
-	const values = (await eds.tabular.fetch(
+	const rawValues = (await eds.tabular.fetch(
 		options.tags,
 		timeAspects.startSeconds,
 		timeAspects.endSeconds,
 		timeAspects.secondsBetweenPoints,
 		functionType
 	)) as EDSTelemetrySeries;
+
+	const values = normalizePlotSeries(rawValues, metadata);
 
 	// Assign each series to its shared engineering-unit axis.
 	const series = buildTelemetryChartSeries(values).map((item) => {
@@ -86,4 +88,37 @@ export async function preparePlot(
 		chartOptions,
 		diagnostic
 	};
+}
+
+/**
+ * Re-key EDS historical series using canonical IDCS identifiers.
+ *
+ * EDS returns series keyed by qualified IESS tags. Plotting uses
+ * canonical IDCS identifiers instead.
+ */
+function normalizePlotSeries(
+	values: EDSTelemetrySeries,
+	metadata: Record<string, { iess: string; idcs: string }>
+): EDSTelemetrySeries {
+	const normalized: EDSTelemetrySeries = {};
+
+	for (const [rawTag, samples] of Object.entries(values)) {
+		const point = Object.values(metadata).find(
+			(item) => item.iess.toUpperCase() === rawTag.toUpperCase()
+		);
+
+		const canonicalTag = point?.idcs?.trim().toUpperCase();
+
+		if (!canonicalTag) {
+			throw new Error(`Unable to resolve canonical IDCS identifier for EDS series ${rawTag}.`);
+		}
+
+		if (normalized[canonicalTag]) {
+			throw new Error(`Duplicate canonical plot series identifier: ${canonicalTag}.`);
+		}
+
+		normalized[canonicalTag] = samples;
+	}
+
+	return normalized;
 }
