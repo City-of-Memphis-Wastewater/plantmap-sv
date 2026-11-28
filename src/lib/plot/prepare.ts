@@ -25,12 +25,14 @@ export async function preparePlot(
 ) {
 	const eds = getEdsClient();
 
+	const tags = options.tags.map((tag) => tag.trim().toUpperCase());
+
 	// Retrieve metadata and telemetry using the resolved request.
 	const metadata = await eds.getRegex(options.tags);
-	const units = assessPlotUnits(options.tags, metadata);
+	const units = assessPlotUnits(tags, metadata);
 
 	const rawValues = (await eds.tabular.fetch(
-		options.tags,
+		tags,
 		timeAspects.startSeconds,
 		timeAspects.endSeconds,
 		timeAspects.secondsBetweenPoints,
@@ -62,7 +64,7 @@ export async function preparePlot(
 
 	// Preserve the resolved time and sampling values.
 	const request: PlotDiagnosticRequest = {
-		tags: options.tags,
+		tags: tags,
 		start: new Date(timeAspects.startSeconds * 1000).toISOString(),
 		end: new Date(timeAspects.endSeconds * 1000).toISOString(),
 		windowDays: timeAspects.windowSeconds / SECONDS_PER_DAY,
