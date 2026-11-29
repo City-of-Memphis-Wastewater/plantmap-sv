@@ -1,8 +1,8 @@
-import type { EDSTelemetrySeries } from '../server/eds/types';
+import type { TelemetryExportData } from './prepare.js';
 
 /**
- * Serialize historical telemetry without discarding quality or timestamps.
+ * Serialize prepared historical telemetry for JSON export.
  */
-export function serializeTelemetryJson(series: EDSTelemetrySeries): string {
-	return `${JSON.stringify(series, null, 2)}\n`;
+export function serializeTelemetryJson(data: TelemetryExportData): string {
+        return `${JSON.stringify(data, null, 2)}\n`;
 }

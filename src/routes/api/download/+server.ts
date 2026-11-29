@@ -1,24 +1,20 @@
 import { json } from '@sveltejs/kit';
+
 import type { RequestHandler } from './$types';
+import type { DownloadFormat } from '#lib/download/context.js';
 
 import { DEFAULT_FUNCTION_TYPE, SECONDS_PER_DAY } from '#lib/plot/context.js';
-
 import { SUPPORTED_DOWNLOAD_FORMATS, DEFAULT_DOWNLOAD_FORMAT } from '#lib/download/context.js';
-
-import type { DownloadFormat } from '#lib/download/context.js';
 
 import { parsePlotUrl } from '#lib/plot/url.js';
 import { resolveTimeAspects } from '#lib/plot/resolve-time.js';
 import { getEdsClient } from '#lib/server/eds/factory.js';
-
 import { serializeTelemetryCsv } from '#lib/download/csv.js';
 import { serializeTelemetryJson } from '#lib/download/json.js';
-
 import { renderChartSvg } from '#lib/download/svg.js';
-//import type { EDSTelemetrySeries } from '#lib/server/eds/types.js';
-//import { buildTelemetryChartSeries } from '#lib/plot/series.js';
-//import { buildTimeSeriesChartOptions } from '#lib/plot/chart-options.js'; // unused anyhere?
 import { preparePlot } from '#lib/plot/prepare.js';
+import { prepareTelemetryExport } from '#lib/download/prepare.js';
+import type { TelemetryExportPoint } from '#lib/download/prepare.js';
 
 function parseFormats(params: URLSearchParams): DownloadFormat[] {
 	const supplied = params.getAll('format');
@@ -137,6 +133,8 @@ export const GET: RequestHandler = async ({ url }) => {
 		// CSV and JSON retain their existing lightweight data-only path.
 		const eds = getEdsClient();
 
+        const metadata = await eds.getRegex(options.tags);
+        
 		const values = await eds.tabular.fetch(
 			options.tags,
 			timeAspects.startSeconds,
@@ -145,7 +143,14 @@ export const GET: RequestHandler = async ({ url }) => {
 			functionType
 		);
 
-		const body = format === 'csv' ? serializeTelemetryCsv(values) : serializeTelemetryJson(values);
+		const exportData = prepareTelemetryExport(values, metadata);
+
+        const body =
+        	format === 'csv'
+        		? serializeTelemetryCsv(exportData)
+        		: serializeTelemetryJson(exportData);
+
+		//const body = format === 'csv' ? serializeTelemetryCsv(values) : serializeTelemetryJson(values);
 
 		const filename = buildFilename(
 			options.tags,
