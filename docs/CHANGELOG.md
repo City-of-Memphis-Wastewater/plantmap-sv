@@ -6,7 +6,6 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
-- Make map center and zoom configurble.
 - exploded view with traces
 - bad quality, appended red B letter
 - run boolean represented as color
@@ -23,6 +22,10 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - Navigation HUD width decreased to accomodate phone screen with no overlap of Telemetry HUD.
 - CSV and JSON exports improved to include units and description, and IDCS instead of IESS.
 - Multiple axes scaling and normalization with shared unit representation.
+
+### Added:
+
+- Make map center and camera altitude configurable.
 
 ---
 
