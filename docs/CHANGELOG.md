@@ -11,7 +11,6 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - bad quality, appended red B letter
 - run boolean represented as color
 - reporting
-- multi axes scaling
 
 ---
 
@@ -22,6 +21,8 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - Zoom threshold improved with close and far regime.
 - Telemetry HUD now includes units.
 - Navigation HUD width decreased to accomodate phone screen with no overlap of Telemetry HUD.
+- CSV and JSON exports improved to include units and description, and IDCS instead of IESS.
+- Multiple axes scaling and normalization with shared unit representation.
 
 ---
 
