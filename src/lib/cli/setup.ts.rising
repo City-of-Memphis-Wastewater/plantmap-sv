@@ -1,0 +1,23 @@
+// src/lib/cli/setup.ts
+
+import {
+        bootstrapPlantMapConfig,
+        bootstrapPlantMapSecret
+} from '../plantmap-sv/bootstrap.ts';
+
+import { setupEds } from './setup/eds.ts';
+import { setupAppServer } from './setup/app-server.ts';
+import { setupSite } from './setup/site.ts';
+import { setupEmail } from './setup/email.ts';
+
+export async function setup() {
+        const config = bootstrapPlantMapConfig();
+        const secret = bootstrapPlantMapSecret();
+
+        await setupEds(config, secret);
+        await setupAppServer(config);
+        await setupSite(config);
+        await setupEmail(config, secret);
+
+        console.log('\nPlantMap-SV configuration saved.');
+}
