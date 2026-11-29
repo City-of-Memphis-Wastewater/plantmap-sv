@@ -4,6 +4,8 @@ import { input, password, confirm, number } from '@inquirer/prompts';
 
 import { bootstrapPlantMapConfig, bootstrapPlantMapSecret } from '../plantmap-sv/bootstrap.ts';
 
+import { setupSite } from './setup/site.ts';
+
 import {
 	VAULT_SERVICE as EMAIL_VAULT_SERVICE,
 	VAULT_SENDER_ADDRESS_ITEM,
@@ -146,6 +148,8 @@ export async function setup() {
 			(config.value(EMAIL_CONFIG_SERVICE, CONFIG_SMTP_SECURITY_ITEM) as string | undefined) ??
 			'starttls'
 	});
+
+	await setupSite(config);
 
 	// --- Save ---
 
