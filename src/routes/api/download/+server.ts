@@ -133,8 +133,8 @@ export const GET: RequestHandler = async ({ url }) => {
 		// CSV and JSON retain their existing lightweight data-only path.
 		const eds = getEdsClient();
 
-        const metadata = await eds.getRegex(options.tags);
-        
+		const metadata = await eds.getRegex(options.tags);
+
 		const values = await eds.tabular.fetch(
 			options.tags,
 			timeAspects.startSeconds,
@@ -145,10 +145,8 @@ export const GET: RequestHandler = async ({ url }) => {
 
 		const exportData = prepareTelemetryExport(values, metadata);
 
-        const body =
-        	format === 'csv'
-        		? serializeTelemetryCsv(exportData)
-        		: serializeTelemetryJson(exportData);
+		const body =
+			format === 'csv' ? serializeTelemetryCsv(exportData) : serializeTelemetryJson(exportData);
 
 		//const body = format === 'csv' ? serializeTelemetryCsv(values) : serializeTelemetryJson(values);
 
