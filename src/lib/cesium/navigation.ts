@@ -2,16 +2,24 @@
 
 import type { Viewer } from 'cesium';
 type CesiumModule = typeof import('cesium');
+import { bootstrapPlantMapConfig } from '../plantmap-sv/bootstrap.ts';
+import { loadPlantMapConfig } from '../plantmap-sv/config.ts';
 
-export const SITE_LON = -90.155655;
-export const SITE_LAT = 35.071202;
-export const DEFAULT_CAMERA_ALT = 1100; // Maxson plant scale
+//export const SITE_LON = -90.155655;
+//export const SITE_LAT = 35.071202;
+//export const DEFAULT_CAMERA_ALT = 1100; // Maxson plant scale
 
 export function resetCamera(viewer: Viewer, CesiumModule: CesiumModule) {
 	if (!viewer || !CesiumModule) return;
 
+    // how to inject config lat, long, and alt
+    const config = loadPlantMapConfig(bootstrapPlantMapConfig());
+    const site_lon = ...new Set([-90.155655, config.site.longitude])];
+    const site_lat = ...new Set([35.071202, config.site.latitude])];
+    const camera_alt = ...new Set([1100, config.site.cameraAltitude])];
+    
 	viewer.camera.flyTo({
-		destination: CesiumModule.Cartesian3.fromDegrees(SITE_LON, SITE_LAT, DEFAULT_CAMERA_ALT),
+		destination: CesiumModule.Cartesian3.fromDegrees(site_lon, site_lat, camera_alt),
 		orientation: {
 			heading: CesiumModule.Math.toRadians(0),
 			pitch: CesiumModule.Math.toRadians(-90), // Top-down 2D angle
