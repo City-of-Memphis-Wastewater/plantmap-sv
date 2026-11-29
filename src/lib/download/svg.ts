@@ -31,6 +31,10 @@ export function renderChartSvg(
 	try {
 		chart.setOption(chartOptions);
 
+		console.log('[SVG] yAxis:', JSON.stringify(chartOptions.yAxis, null, 2));
+        console.log('[SVG] series:', JSON.stringify(chartOptions.series, null, 2));
+
+
 		return chart.renderToSVGString();
 	} finally {
 		chart.dispose();
