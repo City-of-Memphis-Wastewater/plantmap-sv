@@ -59,7 +59,6 @@ export function parseTabularResponse(xml: string, requestedTags: string[]): EDST
 				parseBooleanValue(getXmlText(valueBlock, 'bv'));
 
 			results[tag].push({
-				iessTag: tag,
 				value,
 				quality: parseXmlQuality(valueBlock),
 				timestamp
