@@ -6,7 +6,7 @@
 
 	import type { Viewer, GeoJsonDataSource, ScreenSpaceEventHandler } from 'cesium';
 	import type { SiteCameraConfig } from '#lib/cesium/navigation.js';
-	
+
 	type CesiumModule = typeof import('cesium');
 
 	import { telemetryStore } from '#lib/stores/telemetry-client.svelte.js';
@@ -29,8 +29,8 @@
 	let webGlSupported = $state(true);
 	let errorLog = $state<string | undefined>(undefined);
 
-    let { site }: { site: SiteCameraConfig } = $props();
-    
+	let { site }: { site: SiteCameraConfig } = $props();
+
 	let hoverInfo = $state<{
 		name: string;
 		value: string;

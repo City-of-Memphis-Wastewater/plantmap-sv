@@ -24,11 +24,11 @@ export const PlantMapConfigSchema = z.object({
 		devPort: z.number().int()
 	}),
 
-    site: z.object({
-        longitude: z.number().min(-180).max(180),
-        latitude: z.number().min(-90).max(90),
-        cameraAltitude: z.number().positive()
-    })
+	site: z.object({
+		longitude: z.number().min(-180).max(180),
+		latitude: z.number().min(-90).max(90),
+		cameraAltitude: z.number().positive()
+	})
 });
 
 export const PlantMapConfigSchemaDefunct = z.object({
@@ -72,10 +72,10 @@ export function loadPlantMapConfig(config: MemphisConfig): PlantMapConfig {
 			host: config.value('appServer', 'host') ?? config.value('eds', 'host') ?? '127.0.0.1'
 		},
 
-        site: {
-            longitude: config.value('site', 'longitude') ?? -90.155655,
-            latitude: config.value('site', 'latitude') ?? 35.071202,
-            cameraAltitude: config.value('site', 'cameraAltitude') ?? 1100
-        }
+		site: {
+			longitude: config.value('site', 'longitude') ?? -90.155655,
+			latitude: config.value('site', 'latitude') ?? 35.071202,
+			cameraAltitude: config.value('site', 'cameraAltitude') ?? 1100
+		}
 	});
 }

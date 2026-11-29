@@ -6,31 +6,27 @@ import { bootstrapPlantMapConfig } from '../plantmap-sv/bootstrap.ts';
 import { loadPlantMapConfig } from '../plantmap-sv/config.ts';
 
 export interface SiteCameraConfig {
-        longitude: number;
-        latitude: number;
-        cameraAltitude: number;
+	longitude: number;
+	latitude: number;
+	cameraAltitude: number;
 }
 
-export function resetCamera(
-        viewer: Viewer,
-        CesiumModule: CesiumModule,
-        site: SiteCameraConfig
-) {
-        if (!viewer || !CesiumModule) return;
+export function resetCamera(viewer: Viewer, CesiumModule: CesiumModule, site: SiteCameraConfig) {
+	if (!viewer || !CesiumModule) return;
 
-        viewer.camera.flyTo({
-                destination: CesiumModule.Cartesian3.fromDegrees(
-                        site.longitude,
-                        site.latitude,
-                        site.cameraAltitude
-                ),
-                orientation: {
-                        heading: CesiumModule.Math.toRadians(0),
-                        pitch: CesiumModule.Math.toRadians(-90),
-                        roll: 0.0
-                },
-                duration: 1.2
-        });
+	viewer.camera.flyTo({
+		destination: CesiumModule.Cartesian3.fromDegrees(
+			site.longitude,
+			site.latitude,
+			site.cameraAltitude
+		),
+		orientation: {
+			heading: CesiumModule.Math.toRadians(0),
+			pitch: CesiumModule.Math.toRadians(-90),
+			roll: 0.0
+		},
+		duration: 1.2
+	});
 }
 
 export function toggleViewMode(viewer: Viewer, CesiumModule: CesiumModule, mode: '2D' | '3D') {
