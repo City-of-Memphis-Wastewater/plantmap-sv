@@ -8,7 +8,7 @@ export interface TabularPeriod {
 }
 
 export interface EDSTelemetryValue {
-	iessTag: string;
+	//iessTag: string;
 	value: number | null;
 	quality: string;
 	timestamp: string | null;
