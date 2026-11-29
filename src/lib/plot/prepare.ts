@@ -28,7 +28,7 @@ export async function preparePlot(
 	const tags = options.tags.map((tag) => tag.trim().toUpperCase());
 
 	// Retrieve metadata and telemetry using the resolved request.
-	const metadata = await eds.getRegex(options.tags);
+	const metadata = await eds.getRegex(tags);
 	const units = assessPlotUnits(tags, metadata);
 
 	const rawValues = (await eds.tabular.fetch(
