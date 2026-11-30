@@ -34,7 +34,7 @@ const ReportSchema = z.object({
 const DEFAULT_REPORT_CONFIG: ReportInputJson = {
 	name: 'Weekly Default Report, Name',
 
-	recipients: ['testA@example.comv', 'testB@example.com'],
+	recipients: ['testA@example.com', 'testB@example.com'],
 
 	subject: 'Weekly Default Report, Subject',
 
