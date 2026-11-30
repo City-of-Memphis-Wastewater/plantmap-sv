@@ -1,6 +1,6 @@
 {
 	"name": "plantmap-sv",
-	"private": true,
+	"private": false,
 	"version": "0.0.9",
 	"license": "ISC",
 	"repository": {
