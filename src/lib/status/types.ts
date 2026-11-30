@@ -3,7 +3,7 @@ export interface AppStatus {
 
 	application: {
 		name: string;
-        url: string;
+		url: string;
 		version: string;
 	};
 
