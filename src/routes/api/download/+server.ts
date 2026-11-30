@@ -14,7 +14,7 @@ import { serializeTelemetryJson } from '#lib/download/json.js';
 import { renderChartSvg } from '#lib/download/svg.js';
 import { preparePlot } from '#lib/plot/prepare.js';
 import { prepareTelemetryExport } from '#lib/download/prepare.js';
-import type { TelemetryExportPoint } from '#lib/download/prepare.js';
+//import type { TelemetryExportPoint } from '#lib/download/prepare.js';
 
 function parseFormats(params: URLSearchParams): DownloadFormat[] {
 	const supplied = params.getAll('format');

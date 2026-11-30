@@ -6,6 +6,13 @@ export interface SvgRenderOptions {
 	height?: number;
 }
 
+interface SeriesDiagnostic {
+	name?: string;
+	type?: string;
+	yAxisIndex?: number;
+	data?: unknown[];
+}
+
 const DEFAULT_WIDTH = 1400;
 const DEFAULT_HEIGHT = 800;
 
@@ -31,10 +38,12 @@ export function renderChartSvg(
 	try {
 		chart.setOption(chartOptions);
 
+		const series = chartOptions.series as SeriesDiagnostic[] | undefined;
+
 		console.log('[SVG] yAxis:', JSON.stringify(chartOptions.yAxis, null, 2));
 		console.log(
 			'[SVG] series summary:',
-			(chartOptions.series as any[]).map((s) => ({
+			(series ?? []).map((s) => ({
 				name: s.name,
 				type: s.type,
 				yAxisIndex: s.yAxisIndex,
