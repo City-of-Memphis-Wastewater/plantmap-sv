@@ -3,10 +3,10 @@
 	"private": true,
 	"version": "0.0.9",
 	"license": "ISC",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/City-of-Memphis-Wastewater/plantmap-sv.git"
-    },
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/City-of-Memphis-Wastewater/plantmap-sv.git"
+	},
 	"type": "module",
 	"bin": {
 		"plantmap-sv": "./bin/plantmap-sv.js"

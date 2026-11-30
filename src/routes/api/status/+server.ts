@@ -16,7 +16,7 @@ export const GET: RequestHandler = () => {
 
 		application: {
 			name: packageJson.name,
-            url: packageJson.repository.url,
+			url: packageJson.repository.url,
 			version: packageJson.version
 		},
 
