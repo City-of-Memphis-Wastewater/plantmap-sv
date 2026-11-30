@@ -129,14 +129,6 @@
 		}
 	}
 
-	function zoomInDefunct() {
-		viewer?.camera.zoomIn(300);
-	}
-
-	function zoomOutDefunct() {
-		viewer?.camera.zoomOut(300);
-	}
-
 	type PanDirection = 'up' | 'down' | 'left' | 'right';
 
 	function panCamera(direction: PanDirection) {
