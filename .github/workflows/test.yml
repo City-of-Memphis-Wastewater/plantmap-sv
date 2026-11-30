@@ -11,14 +11,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
         with:
-          bun-version: latest
+          node-version: 24
+          cache: npm
 
-      - run: bun install # --frozen-lockfile  # we use npm on termux, tough
-      - run: bun run check
-      - run: bun run test
-      - run: bunx playwright install --with-deps chromium
-      - run: bun run test:browser
-      - run: bun run lint
-      - run: bun run build
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm run lint
+      - run: npm run build

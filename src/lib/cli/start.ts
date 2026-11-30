@@ -9,19 +9,61 @@ import { loadPlantMapConfig } from '../plantmap-sv/config.ts';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
-export function start(args: string[] = []) {
-	const config = bootstrapPlantMapConfig();
-	const plantMapConfig = loadPlantMapConfig(config);
+function printHelp() {
+	console.log(`
+PlantMap-SV
 
-	// ---
+Start the PlantMap-SV application.
+
+Usage:
+  plantmap-sv start [options]
+
+Options:
+  --dev          Start the development server
+  --port <port>  Override the configured server port
+  -h, --help     Show this help message
+
+Examples:
+  plantmap-sv start
+  plantmap-sv start --dev
+  plantmap-sv start --port 8080
+  plantmap-sv start --dev --port 5173
+
+Default ports:
+  Production:    Configured production port
+  Development:   Configured development port
+
+The production server requires a completed PlantMap-SV build.
+`);
+}
+
+export function start(args: string[] = []) {
+	if (args.includes('--help') || args.includes('-h')) {
+		printHelp();
+		return;
+	}
 
 	let dev = false;
 	let portOverride: string | undefined;
 
 	for (let i = 0; i < args.length; i++) {
-		if (args[i] === '--dev') {
+		const arg = args[i];
+
+		if (arg === '--dev') {
+			if (dev) {
+				console.error('Duplicate option: --dev');
+				process.exitCode = 1;
+				return;
+			}
+
 			dev = true;
-		} else if (args[i] === '--port') {
+		} else if (arg === '--port') {
+			if (portOverride !== undefined) {
+				console.error('Duplicate option: --port');
+				process.exitCode = 1;
+				return;
+			}
+
 			const value = args[++i];
 
 			if (!value || !/^\d+$/.test(value) || Number(value) < 1 || Number(value) > 65535) {
@@ -32,16 +74,19 @@ export function start(args: string[] = []) {
 
 			portOverride = value;
 		} else {
-			console.error(`Unknown start option: ${args[i]}`);
+			console.error(`Unknown start option: ${arg}`);
+			console.error('Run "plantmap-sv start --help" for usage.');
 			process.exitCode = 1;
 			return;
 		}
 	}
 
+	const config = bootstrapPlantMapConfig();
+	const plantMapConfig = loadPlantMapConfig(config);
+
 	const port =
 		portOverride ??
 		String(dev ? plantMapConfig.appServer.devPort : plantMapConfig.appServer.prodPort);
-	// ---
 
 	const child = dev
 		? spawn('npm', ['run', 'dev', '--', '--port', port], {

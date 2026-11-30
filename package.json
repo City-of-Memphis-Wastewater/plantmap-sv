@@ -11,6 +11,9 @@
 	"bin": {
 		"plantmap-sv": "./bin/plantmap-sv.js"
 	},
+    "engines": {
+    	"node": ">=24"
+    },
 	"scripts": {
 		"dev": "node scripts/copy-cesium.mjs && vite dev",
 		"plantmap-sv": "tsx bin/plantmap-sv.js",
