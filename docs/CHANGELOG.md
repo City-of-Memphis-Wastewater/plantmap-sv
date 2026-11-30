@@ -26,6 +26,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 ### Added:
 
 - Make map center and camera altitude configurable.
+- Email process console feedback.
 
 ---
 
