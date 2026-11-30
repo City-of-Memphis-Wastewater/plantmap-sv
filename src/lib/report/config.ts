@@ -13,12 +13,6 @@ const ReportSchema = z.object({
 	outputDir: z.string().optional(),
 	downloads: z
 		.array(
-			//z.object({
-			//    tagsFile: z.string().min(1),
-			//    days: z.number().positive().optional(),
-			//    formats: z.array(z.enum(SUPPORTED_DOWNLOAD_FORMATS)).min(1).optional(),
-			//    secondsBetweenPoints: z.number().int().positive().optional()
-			//})
 			z
 				.object({
 					tags: z.array(z.string().min(1)).min(1).optional(),
@@ -51,12 +45,14 @@ const DEFAULT_REPORT_CONFIG: ReportInputJson = {
 	downloads: [
 		{
 			tagsFiles: ['queries/t-weekly-biorem-tags.txt'],
+			tags: [],
 			days: 7,
 			formats: ['csv', 'json', 'svg'],
 			secondsBetweenPoints: 900
 		},
 		{
 			tagsFiles: ['queries/t-weekly-scan-tags.txt'],
+			tags: [],
 			days: 7,
 			formats: ['csv', 'json', 'svg'],
 			secondsBetweenPoints: 900
