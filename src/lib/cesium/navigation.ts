@@ -2,8 +2,6 @@
 
 import type { Viewer } from 'cesium';
 type CesiumModule = typeof import('cesium');
-import { bootstrapPlantMapConfig } from '../plantmap-sv/bootstrap.ts';
-import { loadPlantMapConfig } from '../plantmap-sv/config.ts';
 
 export interface SiteCameraConfig {
 	longitude: number;
