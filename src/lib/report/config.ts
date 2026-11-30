@@ -15,7 +15,7 @@ const ReportSchema = z.object({
 		.array(
 			z
 				.object({
-					tags: z.array(z.string().min(1)).min(1).optional(),
+					tags: z.array(z.string().min(1)).optional(),
 					tagsFiles: z.array(z.string().min(1)).min(1).optional(),
 					days: z.number().positive().optional(),
 					formats: z.array(z.enum(SUPPORTED_DOWNLOAD_FORMATS)).min(1).optional(),
