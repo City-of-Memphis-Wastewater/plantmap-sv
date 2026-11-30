@@ -5,15 +5,15 @@
 	"license": "ISC",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/City-of-Memphis-Wastewater/plantmap-sv.git"
+		"url": "git+https://github.com/City-of-Memphis-Wastewater/plantmap-sv.git"
 	},
 	"type": "module",
 	"bin": {
-		"plantmap-sv": "./bin/plantmap-sv.js"
+		"plantmap-sv": "bin/plantmap-sv.js"
 	},
-    "engines": {
-    	"node": ">=24"
-    },
+	"engines": {
+		"node": ">=24"
+	},
 	"scripts": {
 		"dev": "node scripts/copy-cesium.mjs && vite dev",
 		"plantmap-sv": "tsx bin/plantmap-sv.js",
