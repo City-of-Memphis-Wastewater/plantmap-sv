@@ -10,6 +10,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - bad quality, appended red B letter
 - run boolean represented as color
 - reporting
+- 2D status in Nav HUD
 
 ---
 
