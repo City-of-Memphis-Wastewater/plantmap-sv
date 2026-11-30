@@ -11,6 +11,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - run boolean represented as color
 - reporting
 - 2D status in Nav HUD
+- geojson
 
 ---
 
