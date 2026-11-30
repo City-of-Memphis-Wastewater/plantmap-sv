@@ -15,7 +15,20 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
-## [0.0.9] – 2026-11-25
+## [0.0.10] – 2026-11-30
+
+### Changed:
+
+- private: false
+- Remove bun uses, standardize to npm
+
+### Added
+
+- start CLI command help and dev flag.
+
+---
+
+## [0.0.9] – 2026-11-29
 
 ### Changed:
 
