@@ -11,6 +11,7 @@ import type { PlotOptions } from '../plot/types.ts';
 export interface DownloadServiceOptions extends PlotOptions {
 	formats: DownloadFormat[];
 	outputDir: string;
+	diagnostic: boolean;
 }
 
 export function getFilename(response: Response, format: DownloadFormat, tags: string[]): string {
