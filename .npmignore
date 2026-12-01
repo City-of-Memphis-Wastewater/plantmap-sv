@@ -21,3 +21,9 @@ coverage
 *.spec.ts
 *.test.ts
 vitest.config.*
+
+# Original static Cesium assets are already copied into build/client
+/static/cesium/
+
+# Source maps aren't needed in the production package
+/build/**/*.map
