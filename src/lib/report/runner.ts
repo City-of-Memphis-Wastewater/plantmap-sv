@@ -5,10 +5,7 @@ import { DEFAULT_DOWNLOAD_FORMAT } from '../download/context.ts';
 import { downloadFiles } from '../download/service.ts';
 import { sendEmailWithAttachments } from '../email/index.ts';
 import { getPlantMapAppDir } from '../plantmap-sv/bootstrap.ts';
-import {
-	//parseTagsFromString,
-	parseTagsFromFiles
-} from '../server/eds/parsers/tags.ts';
+import { parseTagsFromFiles } from '../server/eds/parsers/tags.ts';
 
 import { ensureDefaultReportConfig, loadReportConfig } from './config.ts';
 import type { ReportResult } from './types.ts';
@@ -40,8 +37,9 @@ export async function runReport(
 	const attachments: string[] = [];
 
 	for (const [index, download] of config.downloads.entries()) {
+		const groupName = download.groupName ?? null;
+
 		const tagsFromConfig = download.tags ?? [];
-		//const tagsFromConfig = parseTagsFromString(download.tags ?? '');
 
 		const tagsFromFiles = await parseTagsFromFiles(download.tagsFiles ?? [], appDir);
 
@@ -59,7 +57,8 @@ export async function runReport(
 			formats: download.formats ?? [DEFAULT_DOWNLOAD_FORMAT],
 			secondsBetweenPoints: download.secondsBetweenPoints,
 			outputDir,
-			diagnostic: false
+			diagnostic: false,
+			titleOverride: undefined
 		});
 
 		attachments.push(...files);

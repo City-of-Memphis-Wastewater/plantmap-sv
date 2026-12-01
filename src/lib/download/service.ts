@@ -12,9 +12,24 @@ export interface DownloadServiceOptions extends PlotOptions {
 	formats: DownloadFormat[];
 	outputDir: string;
 	diagnostic: boolean;
+	titleOverride?: string;
 }
 
-export function getFilename(response: Response, format: DownloadFormat, tags: string[]): string {
+export function getFilename(
+	response: Response,
+	format: DownloadFormat,
+	tags: string[],
+	titleOverride?: string
+): string {
+	if (titleOverride) {
+		const safeTitle = titleOverride
+			.replace(/[^a-zA-Z0-9_-]/g, '_')
+			.replace(/_+/g, '_')
+			.replace(/^_|_$/g, '');
+
+		return `${safeTitle}.${format}`;
+	}
+
 	const disposition = response.headers.get('content-disposition');
 	let filename: string | undefined;
 

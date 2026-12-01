@@ -11,6 +11,7 @@ export interface ReportInputJson {
 }
 
 export interface ReportDownloadCall {
+	groupName?: string | null;
 	tags?: string[];
 	tagsFiles?: string[];
 	days?: number;
