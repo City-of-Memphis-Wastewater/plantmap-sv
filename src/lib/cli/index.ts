@@ -67,10 +67,6 @@ export async function runCli(args: string[]) {
 			await report(args.slice(1));
 			return;
 
-		case 'help':
-			printHelp();
-			return;
-
 		default:
 			console.error(`Unknown command: ${command}`);
 			console.error('');
