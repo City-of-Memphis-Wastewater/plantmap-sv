@@ -11,9 +11,8 @@ import { plot } from './plot.ts';
 import { download } from './download.ts';
 import { report } from './report.ts';
 
-
 const packageJson = JSON.parse(
-	readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'),
+	readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')
 ) as { version: string };
 
 export async function runCli(args: string[]) {
@@ -31,7 +30,7 @@ export async function runCli(args: string[]) {
 		case 'help':
 			printHelp();
 			return;
-			
+
 		case 'setup':
 			await setup();
 			return;
