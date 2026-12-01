@@ -27,3 +27,6 @@ vitest.config.*
 
 # Source maps aren't needed in the production package
 /build/**/*.map
+
+# Screenshots, etc
+/assets/
