@@ -69,15 +69,15 @@ export const GET: RequestHandler = async ({ url }) => {
 	let options;
 	let timeAspects;
 	try {
-        const diagnosticRequest = url.searchParams.get('diagnostic') === 'true';
+		const diagnosticRequest = url.searchParams.get('diagnostic') === 'true';
 
 		const params = new URLSearchParams(url.searchParams);
-        params.delete('format');
-        params.delete('diagnostic');
+		params.delete('format');
+		params.delete('diagnostic');
 
-        formats = diagnosticRequest ? [] : parseFormats(url.searchParams);
+		formats = diagnosticRequest ? [] : parseFormats(url.searchParams);
 
-        //formats = parseFormats(url.searchParams);
+		//formats = parseFormats(url.searchParams);
 
 		//const params = new URLSearchParams(url.searchParams);
 		//params.delete('format');

@@ -81,9 +81,9 @@ export async function preparePlot(
 	});
 
 	if (false) {
-	    await savePlotDiagnosticReport(diagnostic);
-    }
-    
+		await savePlotDiagnosticReport(diagnostic);
+	}
+
 	return {
 		request,
 		values,

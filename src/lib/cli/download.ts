@@ -152,18 +152,18 @@ function parseArgs(args: string[]): DownloadOptions | null {
 	for (let i = 0; i < args.length; i++) {
 		const arg = args[i];
 
-        // valueless flags
+		// valueless flags
 		switch (arg) {
-            case '--diagnostic':
-            case '-di':
-                diagnostic = true;
-                continue;
+			case '--diagnostic':
+			case '-di':
+				diagnostic = true;
+				continue;
 
-            case '--help':
-            case '-h':
-                printHelp();
-                return null;
-        }
+			case '--help':
+			case '-h':
+				printHelp();
+				return null;
+		}
 
 		const option = valueOptions.get(arg);
 
