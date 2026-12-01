@@ -58,7 +58,8 @@ export async function runReport(
 			windowDays: download.days,
 			formats: download.formats ?? [DEFAULT_DOWNLOAD_FORMAT],
 			secondsBetweenPoints: download.secondsBetweenPoints,
-			outputDir
+			outputDir,
+			diagnostic: false
 		});
 
 		attachments.push(...files);
