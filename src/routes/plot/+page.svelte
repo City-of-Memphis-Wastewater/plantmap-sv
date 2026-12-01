@@ -248,14 +248,9 @@
 				throw new Error('The API response did not include a plot diagnostic report.');
 			}
 
-			downloadDiagnostic(result.diagnostic);
-			// ---
-			//const seriesData = result.values ?? {};
-
-			//const series = buildTelemetryChartSeries(seriesData);
-
-			//sampleCount = Object.values(seriesData).reduce((total, samples) => total + samples.length, 0);
-			// ---
+			if (!False) {
+			    downloadDiagnostic(result.diagnostic);
+            }
 			const seriesData = result.values ?? {};
 			const unitAssessment = result.units;
 
