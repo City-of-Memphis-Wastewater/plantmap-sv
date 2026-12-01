@@ -1,5 +1,6 @@
 // src/lib/cli/index.ts
 
+import { readFileSync } from 'node:fs';
 import { setup } from './setup.ts';
 import { secret } from './secret.ts';
 import { config } from './config.ts';
@@ -10,10 +11,27 @@ import { plot } from './plot.ts';
 import { download } from './download.ts';
 import { report } from './report.ts';
 
+
+const packageJson = JSON.parse(
+	readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'),
+) as { version: string };
+
 export async function runCli(args: string[]) {
 	const [command = 'help'] = args;
 
 	switch (command) {
+		case '--version':
+		case '-v':
+		case 'version':
+			console.log(packageJson.version);
+			return;
+
+		case '--help':
+		case '-h':
+		case 'help':
+			printHelp();
+			return;
+			
 		case 'setup':
 			await setup();
 			return;
@@ -64,7 +82,7 @@ export async function runCli(args: string[]) {
 
 function printHelp() {
 	console.log(`
-PlantMap
+PlantMap v${packageJson.version}
 
 Usage:
   plantmap <command>
