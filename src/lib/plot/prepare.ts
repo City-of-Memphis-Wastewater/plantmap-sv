@@ -80,7 +80,7 @@ export async function preparePlot(
 		chartOptions
 	});
 
-	if (False) {
+	if (false) {
 	    await savePlotDiagnosticReport(diagnostic);
     }
     

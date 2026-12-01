@@ -183,26 +183,6 @@
 		return params;
 	}
 
-	function downloadDiagnostic(report: PlotDiagnosticReport): void {
-		const timestamp = new Date(report.generatedAt).toISOString().replace(/[:.]/g, '-');
-
-		const tags = report.request.tags.map((tag) => tag.replace(/[^a-zA-Z0-9_-]/g, '_')).join('_');
-
-		const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
-
-		const url = URL.createObjectURL(blob);
-		const link = document.createElement('a');
-
-		link.href = url;
-		link.download = `plantmap-${tags}-${timestamp}-diagnostic.json`;
-
-		document.body.appendChild(link);
-		link.click();
-		link.remove();
-
-		window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-	}
-
 	function downloadData(format: 'csv' | 'json' | 'svg'): void {
 		try {
 			const params = buildRequestParams();
@@ -248,9 +228,6 @@
 				throw new Error('The API response did not include a plot diagnostic report.');
 			}
 
-			if (!False) {
-			    downloadDiagnostic(result.diagnostic);
-            }
 			const seriesData = result.values ?? {};
 			const unitAssessment = result.units;
 
