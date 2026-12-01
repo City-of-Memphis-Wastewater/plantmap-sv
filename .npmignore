@@ -1,0 +1,23 @@
+# Git and repository metadata
+.git
+.github
+.gitignore
+
+# npm archives (prevent recursive packaging)
+*.tgz
+
+# Backup and temporary files
+*.bak
+*.rising
+*.do.bak
+
+# Development artifacts
+.svelte-kit
+node_modules
+coverage
+.nyc_output
+
+# Tests
+*.spec.ts
+*.test.ts
+vitest.config.*
