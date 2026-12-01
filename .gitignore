@@ -44,3 +44,4 @@ src/defunct/*
 .dockerignore
 .python-version
 
+*.tgz
