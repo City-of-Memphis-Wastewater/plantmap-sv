@@ -25,6 +25,7 @@ import type { PlotOptions } from '../plot/types.ts';
 interface DownloadOptions extends PlotOptions {
 	formats: DownloadFormat[];
 	outputDir: string;
+	diagnostic: boolean;
 }
 
 function printHelp(): void {
@@ -57,6 +58,9 @@ Time-range behavior:
 Sampling behavior:
   --datapoint-count takes precedence over --seconds-between-points.
 
+Diagnostic:
+  --diagnostic, -di             Save plot diagnostic JSON
+  
 Output directory:
   --output-dir, -o <directory>   Directory for downloaded files
                                (default: ~/.plantmap-sv/export)
@@ -126,6 +130,7 @@ function parseArgs(args: string[]): DownloadOptions | null {
 	let datapointCount: number | undefined;
 	let secondsBetweenPoints: number | undefined;
 	let outputDir: string = DEFAULT_EXPORT_DIR;
+	let diagnostic = false;
 
 	const valueOptions = new Map<string, string>([
 		['--start', 'start'],
@@ -147,10 +152,18 @@ function parseArgs(args: string[]): DownloadOptions | null {
 	for (let i = 0; i < args.length; i++) {
 		const arg = args[i];
 
-		if (arg === '--help' || arg === '-h') {
-			printHelp();
-			return null;
-		}
+        // valueless flags
+		switch (arg) {
+            case '--diagnostic':
+            case '-di':
+                diagnostic = true;
+                continue;
+
+            case '--help':
+            case '-h':
+                printHelp();
+                return null;
+        }
 
 		const option = valueOptions.get(arg);
 
@@ -208,6 +221,7 @@ function parseArgs(args: string[]): DownloadOptions | null {
 		datapointCount,
 		secondsBetweenPoints,
 		outputDir,
+		diagnostic,
 		formats: [
 			...new Set(
 				requestedFormats.length > 0
