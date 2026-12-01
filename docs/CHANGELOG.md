@@ -15,6 +15,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.11] – 2026-11-30
+
+### Changed:
+
+- Use tsx for bin entry. Move tsx to deps.
+
+---
+
 ## [0.0.10] – 2026-11-30
 
 ### Changed:
