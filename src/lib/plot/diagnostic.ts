@@ -196,21 +196,22 @@ export function buildPlotDiagnosticReport({
     
 	const seriesMapping: Record<string, number> = {};
 
-	for (const item of asArray(chartOptions.series)) {
-		const series = asObject(item);
-		const name = series.name;
+    for (const item of asArray(chartOptions.series)) {
+        const series = asObject(item);
+        const name = series.name;
 
-		if (typeof name !== 'string') continue;
+        if (typeof name !== 'string') continue;
 
-		const configuredIndex = numericOption(series.yAxisIndex);
-		const tag = series.id ?? series.name ?? '';
+        const tag = typeof series.id === 'string'
+            ? series.id
+            : name;
+
+        const configuredIndex = numericOption(series.yAxisIndex);
 
         seriesMapping[tag] =
             configuredIndex ?? units.tagToAxisIndex[tag] ?? -1;
-
-		//seriesMapping[name] = configuredIndex ?? units.tagToAxisIndex[name] ?? -1;
-	}
-
+    }
+    
 	const chartConfig: PlotChartConfig = {
 		xAxis: chartOptions.xAxis ?? {},
 		yAxis: yAxisOptions,
