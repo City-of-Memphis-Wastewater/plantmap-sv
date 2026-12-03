@@ -51,6 +51,8 @@ export async function runReport(
 
 		console.log(`Download ${index + 1}/${config.downloads.length}: ${tags.join(', ')}`);
 
+        const titleOverride = groupName + '-' + download.end + '-' + download.days + 'd';
+        
 		const files = await downloadFiles({
 			tags,
 			windowDays: download.days,
@@ -58,7 +60,7 @@ export async function runReport(
 			secondsBetweenPoints: download.secondsBetweenPoints,
 			outputDir,
 			diagnostic: false,
-			titleOverride: undefined
+			titleOverride: titleOverride
 		});
 
 		attachments.push(...files);

@@ -80,9 +80,10 @@ export async function preparePlot(
 		chartOptions
 	});
 
-	if (false) {
-		await savePlotDiagnosticReport(diagnostic);
-	}
+    // no longer server side
+	//if (false) {
+	//	await savePlotDiagnosticReport(diagnostic);
+	//}
 
 	return {
 		request,
