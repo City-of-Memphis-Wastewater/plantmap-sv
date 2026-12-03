@@ -42,11 +42,13 @@ export async function preparePlot(
 	const values = normalizePlotSeries(rawValues, metadata);
 
 	// Assign each series to its shared engineering-unit axis.
-	const series = buildTelemetryChartSeries(values).map((item) => {
-		const tag = String(item.name ?? '');
-		const axisIndex = units.tagToAxisIndex[tag];
-
-		if (axisIndex === undefined) {
+	const series = buildTelemetryChartSeries(
+        values,
+        units.tagUnits
+    ).map((item) => {
+        const tag = String(item.id ?? '');
+        const axisIndex = units.tagToAxisIndex[tag];
+        if (axisIndex === undefined) {
 			throw new Error(`No engineering-unit axis mapping found for ${tag}.`);
 		}
 
@@ -55,12 +57,13 @@ export async function preparePlot(
 			yAxisIndex: axisIndex
 		};
 	});
-
+	
 	// Build the one authoritative chart configuration.
 	const chartOptions = buildTimeSeriesChartOptions({
 		series,
 		units
 	});
+	
 
 	// Preserve the resolved time and sampling values.
 	const request: PlotDiagnosticRequest = {

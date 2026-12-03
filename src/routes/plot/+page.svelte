@@ -2,14 +2,15 @@
 	import './plot.css';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import type { ECharts, EChartsOption } from 'echarts';
+	import type { ECharts } from 'echarts';
 	import type { EDSTelemetryValue } from '#lib/server/eds/types.js';
 	import type { PlotUnitAssessment } from '#lib/plot/units.js';
 	import type { PlotDiagnosticReport } from '#lib/plot/diagnostic.js';
 
 	import { buildPlotSearchParams, parsePlotUrl } from '#lib/plot/url.js';
 	import { buildTelemetryChartSeries } from '#lib/plot/series.js';
-
+    import { buildTimeSeriesChartOptions } from '#lib/plot/chart-options.js';
+    
 	import {
 		DEFAULT_TAGS,
 		DEFAULT_DAYS,
@@ -235,9 +236,12 @@
 				throw new Error('The API response did not include unit metadata.');
 			}
 
-			const series = buildTelemetryChartSeries(seriesData).map((item) => {
-				const tag = String(item.name ?? '');
-				const axisIndex = unitAssessment.tagToAxisIndex[tag];
+			const series = buildTelemetryChartSeries(
+                seriesData,
+                unitAssessment.tagUnits
+            ).map((item) => {
+                const tag = String(item.id ?? '');
+                const axisIndex = unitAssessment.tagToAxisIndex[tag];
 
 				if (axisIndex === undefined) {
 					throw new Error(`No engineering-unit axis mapping found for ${tag}.`);
@@ -260,65 +264,14 @@
 
 			const rightAxisCount = unitAssessment.axes.filter((axis) => axis.index % 2 !== 0).length;
 
-			const option: EChartsOption = {
-				animation: false,
-				tooltip: {
-					trigger: 'axis',
-					valueFormatter: (value) => {
-						if (value == null) {
-							return 'No reading';
-						}
+            const option = buildTimeSeriesChartOptions({
+                series,
+                units: unitAssessment
+            });
 
-						return typeof value === 'number' ? value.toLocaleString() : String(value);
-					}
-				},
-				legend: {
-					type: 'scroll',
-					top: 8
-				},
-				grid: {
-					left: 72 + Math.max(0, leftAxisCount - 1) * 50,
-					right: 72 + Math.max(0, rightAxisCount - 1) * 50,
-					top: 58,
-					bottom: 88
-				},
-				xAxis: {
-					type: 'time',
-					name: 'Time',
-					nameLocation: 'middle',
-					nameGap: 35
-				},
-				yAxis: unitAssessment.axes.map((axis) => ({
-					type: 'value' as const,
-					scale: true,
-					name: axis.units,
-					position: axis.index % 2 === 0 ? ('left' as const) : ('right' as const),
-					offset: Math.floor(axis.index / 2) * 50,
-					axisLine: {
-						show: true
-					},
-					axisLabel: {
-						show: true
-					},
-					splitLine: {
-						show: axis.index === 0
-					}
-				})),
-				dataZoom: [
-					{
-						type: 'inside',
-						xAxisIndex: 0
-					},
-					{
-						type: 'slider',
-						xAxisIndex: 0,
-						bottom: 18
-					}
-				],
-				series
-			};
+            chart.setOption(option, true);
 
-			chart.setOption(option, true);
+            // ---
 
 			const returnedTags = Object.keys(seriesData);
 			const request = result.request;
