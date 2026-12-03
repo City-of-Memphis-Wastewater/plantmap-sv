@@ -36,8 +36,11 @@ export function renderChartSvg(
 	});
 
 	try {
-		chart.setOption(chartOptions);
-
+		//chart.setOption(chartOptions);
+        chart.setOption({
+            ...chartOptions,
+            dataZoom: []
+        });
 		const series = chartOptions.series as SeriesDiagnostic[] | undefined;
 
 		console.log('[SVG] yAxis:', JSON.stringify(chartOptions.yAxis, null, 2));
