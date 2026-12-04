@@ -7,11 +7,11 @@ import type { PlotOptions, ResolvedTimeAspects } from '#lib/plot/types.js';
 import { assessPlotUnits } from '#lib/plot/units.js';
 import { buildTelemetryChartSeries } from '#lib/plot/series.js';
 import { buildTimeSeriesChartOptions } from '#lib/plot/chart-options.js';
-import {
-	buildPlotDiagnosticReport,
-	savePlotDiagnosticReport,
-	type PlotDiagnosticRequest
-} from '#lib/plot/diagnostic.js';
+//import {
+//	buildPlotDiagnosticReport,
+//	savePlotDiagnosticReport,
+//	type PlotDiagnosticRequest
+//} from '#lib/plot/diagnostic.js';
 
 /**
  * Fetch and prepare a complete historical plot.
@@ -61,36 +61,13 @@ export async function preparePlot(
 		units
 	});
 
-	// Preserve the resolved time and sampling values.
-	const request: PlotDiagnosticRequest = {
-		tags: tags,
-		start: new Date(timeAspects.startSeconds * 1000).toISOString(),
-		end: new Date(timeAspects.endSeconds * 1000).toISOString(),
-		windowDays: timeAspects.windowSeconds / SECONDS_PER_DAY,
-		windowSeconds: timeAspects.windowSeconds,
-		stepSeconds: timeAspects.secondsBetweenPoints,
-		function: functionType
-	};
-
-	const diagnostic = buildPlotDiagnosticReport({
-		request,
-		values,
-		units,
-		chartOptions
-	});
-
-	// no longer server side
-	//if (false) {
-	//	await savePlotDiagnosticReport(diagnostic);
-	//}
 
 	return {
 		request,
 		values,
 		units,
 		series,
-		chartOptions,
-		diagnostic
+		chartOptions
 	};
 }
 

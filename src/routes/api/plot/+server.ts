@@ -41,8 +41,7 @@ export const GET: RequestHandler = async ({ url }) => {
 			{
 				request: plot.request,
 				values: plot.values,
-				units: plot.units,
-				diagnostic: plot.diagnostic
+				units: plot.units
 			},
 			{
 				headers: {

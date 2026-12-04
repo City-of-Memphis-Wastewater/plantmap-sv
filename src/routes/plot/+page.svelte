@@ -5,8 +5,7 @@
 	import type { ECharts } from 'echarts';
 	import type { EDSTelemetryValue } from '#lib/server/eds/types.js';
 	import type { PlotUnitAssessment } from '#lib/plot/units.js';
-	import type { PlotDiagnosticReport } from '#lib/plot/diagnostic.js';
-
+	
 	import { buildPlotSearchParams, parsePlotUrl } from '#lib/plot/url.js';
 	import { buildTelemetryChartSeries } from '#lib/plot/series.js';
 	import { buildTimeSeriesChartOptions } from '#lib/plot/chart-options.js';
@@ -39,7 +38,6 @@
 		units?: PlotUnitAssessment;
 		error?: string;
 		detail?: string;
-		diagnostic?: PlotDiagnosticReport;
 	};
 
 	let chartElement: HTMLDivElement;
@@ -224,9 +222,6 @@
 					[result.error, result.detail].filter(Boolean).join(' ') ||
 						`Historical request failed with HTTP ${response.status}.`
 				);
-			}
-			if (!result.diagnostic) {
-				throw new Error('The API response did not include a plot diagnostic report.');
 			}
 
 			const seriesData = result.values ?? {};
