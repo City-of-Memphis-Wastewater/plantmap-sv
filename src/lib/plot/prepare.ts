@@ -7,11 +7,6 @@ import type { PlotOptions, ResolvedTimeAspects } from '#lib/plot/types.js';
 import { assessPlotUnits } from '#lib/plot/units.js';
 import { buildTelemetryChartSeries } from '#lib/plot/series.js';
 import { buildTimeSeriesChartOptions } from '#lib/plot/chart-options.js';
-//import {
-//	buildPlotDiagnosticReport,
-//	savePlotDiagnosticReport,
-//	type PlotDiagnosticRequest
-//} from '#lib/plot/diagnostic.js';
 
 /**
  * Fetch and prepare a complete historical plot.
