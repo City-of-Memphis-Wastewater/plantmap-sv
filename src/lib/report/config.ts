@@ -18,7 +18,10 @@ const ReportSchema = z.object({
 					groupName: z.string().optional(),
 					tags: z.array(z.string().min(1)).optional(),
 					tagsFiles: z.array(z.string().min(1)).optional(),
-					days: z.number().positive().optional(),
+					start: z.string().optional(),
+                    end: z.string().optional(),
+                    windowDays: z.number().positive().optional(),
+                    datapointCount: z.number().int().positive().optional(),
 					formats: z.array(z.enum(SUPPORTED_DOWNLOAD_FORMATS)).min(1).optional(),
 					secondsBetweenPoints: z.number().int().positive().optional()
 				})
@@ -48,7 +51,7 @@ const DEFAULT_REPORT_CONFIG: ReportInputJson = {
 			groupName: 'BioRem',
 			tagsFiles: ['queries/t-weekly-biorem-tags.txt'],
 			tags: [],
-			days: 7,
+			windowDays: 7,
 			formats: ['csv', 'json', 'svg'],
 			secondsBetweenPoints: 900
 		},
@@ -56,7 +59,7 @@ const DEFAULT_REPORT_CONFIG: ReportInputJson = {
 			groupName: 'PlantOverview',
 			tagsFiles: ['queries/t-weekly-scan-tags.txt'],
 			tags: [],
-			days: 7,
+			windowDays: 7,
 			formats: ['csv', 'json', 'svg'],
 			secondsBetweenPoints: 900
 		}
