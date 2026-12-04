@@ -4,7 +4,8 @@ import path from 'node:path';
 
 import type { EChartsOption } from 'echarts';
 import type { EDSTelemetrySeries } from '#lib/server/eds/types.js';
-import type { PlotUnitAssessment } from './units.js';
+import type { PlotUnitAssessment } from '../plot/units.js';
+
 export interface PlotDiagnosticReport {
 	reportVersion: number;
 	generatedAt: string;
