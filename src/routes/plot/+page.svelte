@@ -9,8 +9,8 @@
 
 	import { buildPlotSearchParams, parsePlotUrl } from '#lib/plot/url.js';
 	import { buildTelemetryChartSeries } from '#lib/plot/series.js';
-    import { buildTimeSeriesChartOptions } from '#lib/plot/chart-options.js';
-    
+	import { buildTimeSeriesChartOptions } from '#lib/plot/chart-options.js';
+
 	import {
 		DEFAULT_TAGS,
 		DEFAULT_DAYS,
@@ -236,12 +236,9 @@
 				throw new Error('The API response did not include unit metadata.');
 			}
 
-			const series = buildTelemetryChartSeries(
-                seriesData,
-                unitAssessment.tagUnits
-            ).map((item) => {
-                const tag = String(item.id ?? '');
-                const axisIndex = unitAssessment.tagToAxisIndex[tag];
+			const series = buildTelemetryChartSeries(seriesData, unitAssessment.tagUnits).map((item) => {
+				const tag = String(item.id ?? '');
+				const axisIndex = unitAssessment.tagToAxisIndex[tag];
 
 				if (axisIndex === undefined) {
 					throw new Error(`No engineering-unit axis mapping found for ${tag}.`);
@@ -264,14 +261,14 @@
 
 			const rightAxisCount = unitAssessment.axes.filter((axis) => axis.index % 2 !== 0).length;
 
-            const option = buildTimeSeriesChartOptions({
-                series,
-                units: unitAssessment
-            });
+			const option = buildTimeSeriesChartOptions({
+				series,
+				units: unitAssessment
+			});
 
-            chart.setOption(option, true);
+			chart.setOption(option, true);
 
-            // ---
+			// ---
 
 			const returnedTags = Object.keys(seriesData);
 			const request = result.request;

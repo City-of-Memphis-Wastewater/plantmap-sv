@@ -6,8 +6,10 @@ import { downloadFiles } from '../download/service.ts';
 import { sendEmailWithAttachments } from '../email/index.ts';
 import { getPlantMapAppDir } from '../plantmap-sv/bootstrap.ts';
 import { parseTagsFromFiles } from '../server/eds/parsers/tags.ts';
-
 import { ensureDefaultReportConfig, loadReportConfig } from './config.ts';
+import { SECONDS_PER_DAY } from '../plot/context.ts';
+import { resolveTimeAspects, unixToIsoTimestamp } from '../plot/resolve-time.ts';
+
 import type { ReportResult } from './types.ts';
 
 export interface RunReportOptions {
@@ -51,19 +53,38 @@ export async function runReport(
 
 		console.log(`Download ${index + 1}/${config.downloads.length}: ${tags.join(', ')}`);
 
-        const titleOverride = groupName + '-' + download.end + '-' + download.days + 'd';
-        
+		//----
+
+		const timeAspects = resolveTimeAspects({
+			start: download.start,
+			end: download.end,
+			windowDays: download.windowDays,
+			datapointCount: download.datapointCount,
+			secondsBetweenPoints: download.secondsBetweenPoints
+		});
+		const endLabel = unixToIsoTimestamp(timeAspects.endSeconds)
+			.replace(/[-:]/g, '')
+			.replace(/\.\d{3}Z$/, 'Z');
+
+		const durationDays = Number((timeAspects.windowSeconds / SECONDS_PER_DAY).toFixed(3));
+
+		const titleOverride = [groupName ?? `download-${index + 1}`, endLabel, `${durationDays}d`].join(
+			'-'
+		);
+
 		const files = await downloadFiles({
 			tags,
-			windowDays: download.days,
+			start: unixToIsoTimestamp(timeAspects.startSeconds),
+			end: unixToIsoTimestamp(timeAspects.endSeconds),
+			secondsBetweenPoints: timeAspects.secondsBetweenPoints,
 			formats: download.formats ?? [DEFAULT_DOWNLOAD_FORMAT],
-			secondsBetweenPoints: download.secondsBetweenPoints,
 			outputDir,
 			diagnostic: false,
-			titleOverride: titleOverride
+			titleOverride
 		});
 
 		attachments.push(...files);
+		
 	}
 
 	if (attachments.length === 0) {

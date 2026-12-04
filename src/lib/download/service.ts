@@ -91,7 +91,7 @@ export async function downloadFiles(options: DownloadServiceOptions): Promise<st
 				);
 			}
 
-			const filename = getFilename(response, format, options.tags);
+			const filename = getFilename(response, format, options.tags, options.titleOverride);
 			const data = Buffer.from(await response.arrayBuffer());
 
 			if (data.length === 0) {

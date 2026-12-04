@@ -193,25 +193,22 @@ export function buildPlotDiagnosticReport({
 	});
 
 	// Record which series use which Y-axis.
-    
+
 	const seriesMapping: Record<string, number> = {};
 
-    for (const item of asArray(chartOptions.series)) {
-        const series = asObject(item);
-        const name = series.name;
+	for (const item of asArray(chartOptions.series)) {
+		const series = asObject(item);
+		const name = series.name;
 
-        if (typeof name !== 'string') continue;
+		if (typeof name !== 'string') continue;
 
-        const tag = typeof series.id === 'string'
-            ? series.id
-            : name;
+		const tag = typeof series.id === 'string' ? series.id : name;
 
-        const configuredIndex = numericOption(series.yAxisIndex);
+		const configuredIndex = numericOption(series.yAxisIndex);
 
-        seriesMapping[tag] =
-            configuredIndex ?? units.tagToAxisIndex[tag] ?? -1;
-    }
-    
+		seriesMapping[tag] = configuredIndex ?? units.tagToAxisIndex[tag] ?? -1;
+	}
+
 	const chartConfig: PlotChartConfig = {
 		xAxis: chartOptions.xAxis ?? {},
 		yAxis: yAxisOptions,
