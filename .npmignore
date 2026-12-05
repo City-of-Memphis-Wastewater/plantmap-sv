@@ -22,7 +22,7 @@ coverage
 *.test.ts
 vitest.config.*
 
-# Original static Cesium assets are already copied into build/client
+# Cesium assets are copied from node_modules during installation
 /static/cesium/
 
 # Source maps aren't needed in the production package
@@ -30,3 +30,6 @@ vitest.config.*
 
 # Screenshots, etc
 /assets/
+
+# Generated application output; rebuilt during installation
+/build/
