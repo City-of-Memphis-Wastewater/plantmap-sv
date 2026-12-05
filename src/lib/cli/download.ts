@@ -126,7 +126,7 @@ function parseArgs(args: string[]): DownloadOptions | null {
 	let datapointCount: number | undefined;
 	let secondsBetweenPoints: number | undefined;
 	let outputDir: string = DEFAULT_EXPORT_DIR;
-	
+
 	const valueOptions = new Map<string, string>([
 		['--start', 'start'],
 		['-s', 'start'],
