@@ -6,16 +6,25 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+- geojson to app dir with static fallback and config suppression of static fallback.
 - exploded view with traces
 - bad quality, appended red B letter
 - run boolean represented as color
 - reporting
 - 2D status in Nav HUD
-- geojson to app dir with static fallback and config suppression of static fallback.
 - chart title and chart units
 - add report group names to json
 - filenaming for exorts based on report groupnof available
 - diagnostic to caller side
+
+---
+
+## [0.0.15] – 2026-12-04
+
+### Changed:
+
+- Remove postinstall build
+- include build  in npm pack
 
 ---
 
