@@ -249,7 +249,7 @@
 				applyBasemap(currentViewer, CesiumModule, currentBasemap);
 
 				statusMsg = 'Loading GeoJSON layer...';
-				const geojson = await Cesium.GeoJsonDataSource.load('/geojson/plant.geojson', {
+				const geojson = await Cesium.GeoJsonDataSource.load('/config/geojson/plant.geojson', {
 					stroke: Cesium.Color.GREEN,
 					fill: Cesium.Color.BLUE.withAlpha(0.15),
 					strokeWidth: 3
