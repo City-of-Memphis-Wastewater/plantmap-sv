@@ -25,7 +25,6 @@ import type { PlotOptions } from '../plot/types.ts';
 interface DownloadOptions extends PlotOptions {
 	formats: DownloadFormat[];
 	outputDir: string;
-	diagnostic: boolean;
 }
 
 function printHelp(): void {
@@ -57,9 +56,6 @@ Time-range behavior:
 
 Sampling behavior:
   --datapoint-count takes precedence over --seconds-between-points.
-
-Diagnostic:
-  --diagnostic, -di             Save plot diagnostic JSON
   
 Output directory:
   --output-dir, -o <directory>   Directory for downloaded files
@@ -130,8 +126,7 @@ function parseArgs(args: string[]): DownloadOptions | null {
 	let datapointCount: number | undefined;
 	let secondsBetweenPoints: number | undefined;
 	let outputDir: string = DEFAULT_EXPORT_DIR;
-	let diagnostic = false;
-
+	
 	const valueOptions = new Map<string, string>([
 		['--start', 'start'],
 		['-s', 'start'],
@@ -154,11 +149,6 @@ function parseArgs(args: string[]): DownloadOptions | null {
 
 		// valueless flags
 		switch (arg) {
-			case '--diagnostic':
-			case '-di':
-				diagnostic = true;
-				continue;
-
 			case '--help':
 			case '-h':
 				printHelp();
@@ -221,7 +211,6 @@ function parseArgs(args: string[]): DownloadOptions | null {
 		datapointCount,
 		secondsBetweenPoints,
 		outputDir,
-		diagnostic,
 		formats: [
 			...new Set(
 				requestedFormats.length > 0
@@ -249,21 +238,10 @@ export async function download(args: string[] = []): Promise<void> {
 		console.error(`Tags: ${tags.join(', ')}`);
 		console.error(`Formats: ${options.formats.join(', ')}`);
 
-		const { diagnostic, ...downloadOptions } = options;
-
 		const savedFiles = await downloadFiles({
-			...downloadOptions,
+			...options,
 			tags
 		});
-
-		if (diagnostic) {
-			// Build and save plot diagnostic.
-		}
-
-		//const savedFiles = await downloadFiles({
-		//	...options,
-		//	tags
-		//});
 
 		for (const file of savedFiles) {
 			console.error(`Saved ${file}`);
