@@ -25,7 +25,7 @@ import type { PlotOptions } from '../plot/types.ts';
 interface DownloadOptions extends PlotOptions {
 	formats: DownloadFormat[];
 	outputDir: string;
-    diagnostic: boolean;
+	diagnostic: boolean;
 }
 
 function printHelp(): void {
