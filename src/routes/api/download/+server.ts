@@ -14,6 +14,7 @@ import { serializeTelemetryJson } from '#lib/download/json.js';
 import { renderChartSvg } from '#lib/download/svg.js';
 import { preparePlot } from '#lib/plot/prepare.js';
 import { prepareTelemetryExport } from '#lib/download/prepare.js';
+import { toISOStringWithoutMilliseconds } from '#lib/utils/time.js';
 
 function parseFormats(params: URLSearchParams): DownloadFormat[] {
 	const supplied = params.getAll('format');
@@ -51,12 +52,12 @@ function buildFilename(
 		.slice(0, 100);
 
 	const start = new Date(startSeconds * 1000)
-		.toISOString()
+        .toISOStringWithoutMilliseconds()
 		.replace(/[-:]/g, '')
 		.replace(/\.\d{3}Z$/, 'Z');
 
 	const end = new Date(endSeconds * 1000)
-		.toISOString()
+		.toISOStringWithoutMilliseconds()
 		.replace(/[-:]/g, '')
 		.replace(/\.\d{3}Z$/, 'Z');
 
