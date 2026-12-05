@@ -7,6 +7,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 ---
 
 - geojson to app dir with static fallback and config suppression of static fallback.
+- proper local cache db backfill
 - exploded view with traces
 - bad quality, appended red B letter
 - run boolean represented as color
