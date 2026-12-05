@@ -25,7 +25,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 ### Changed:
 
 - Remove postinstall build
-- include build  in npm pack
+- include build in npm pack
 
 ---
 
