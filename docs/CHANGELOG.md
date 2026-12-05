@@ -19,6 +19,16 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.14] – 2026-12-04
+
+### Changed:
+
+- Postinstall build
+- Prevent build from being included in npm pack
+- Plot diagnostic removed.
+
+---
+
 ## [0.0.11] – 2026-11-30
 
 ### Changed:
