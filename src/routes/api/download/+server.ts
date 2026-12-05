@@ -51,15 +51,13 @@ function buildFilename(
 		.join('-')
 		.slice(0, 100);
 
-	const start = new Date(startSeconds * 1000)
-        .toISOStringWithoutMilliseconds()
-		.replace(/[-:]/g, '')
-		.replace(/\.\d{3}Z$/, 'Z');
+    const start = toISOStringWithoutMilliseconds(
+        new Date(startSeconds * 1000)
+    ).replace(/[-:]/g, '');
 
-	const end = new Date(endSeconds * 1000)
-		.toISOStringWithoutMilliseconds()
-		.replace(/[-:]/g, '')
-		.replace(/\.\d{3}Z$/, 'Z');
+    const end = toISOStringWithoutMilliseconds(
+        new Date(endSeconds * 1000)
+    ).replace(/[-:]/g, '');
 
 	return `plantmap-${safeTags}-${start}-${end}.${extension}`;
 }
