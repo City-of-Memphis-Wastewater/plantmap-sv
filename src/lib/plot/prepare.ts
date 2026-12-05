@@ -1,7 +1,6 @@
 import { getEdsClient } from '#lib/server/eds/factory.js';
 import type { EDSTelemetrySeries } from '#lib/server/eds/types.js';
 
-import { SECONDS_PER_DAY } from '#lib/plot/context.js';
 import type { PlotOptions, ResolvedTimeAspects } from '#lib/plot/types.js';
 
 import { assessPlotUnits } from '#lib/plot/units.js';

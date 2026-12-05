@@ -252,10 +252,6 @@
 				throw new Error('The chart has not finished initializing.');
 			}
 
-			const leftAxisCount = unitAssessment.axes.filter((axis) => axis.index % 2 === 0).length;
-
-			const rightAxisCount = unitAssessment.axes.filter((axis) => axis.index % 2 !== 0).length;
-
 			const option = buildTimeSeriesChartOptions({
 				series,
 				units: unitAssessment
