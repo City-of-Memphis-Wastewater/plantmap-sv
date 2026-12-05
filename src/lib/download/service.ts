@@ -11,7 +11,6 @@ import type { PlotOptions } from '../plot/types.ts';
 export interface DownloadServiceOptions extends PlotOptions {
 	formats: DownloadFormat[];
 	outputDir: string;
-	diagnostic: boolean;
 	titleOverride?: string;
 }
 

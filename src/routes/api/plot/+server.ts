@@ -39,7 +39,7 @@ export const GET: RequestHandler = async ({ url }) => {
 
 		return json(
 			{
-				request: plot.request,
+				//request: plot.request,
 				values: plot.values,
 				units: plot.units
 			},

@@ -5,7 +5,7 @@
 	import type { ECharts } from 'echarts';
 	import type { EDSTelemetryValue } from '#lib/server/eds/types.js';
 	import type { PlotUnitAssessment } from '#lib/plot/units.js';
-	
+
 	import { buildPlotSearchParams, parsePlotUrl } from '#lib/plot/url.js';
 	import { buildTelemetryChartSeries } from '#lib/plot/series.js';
 	import { buildTimeSeriesChartOptions } from '#lib/plot/chart-options.js';

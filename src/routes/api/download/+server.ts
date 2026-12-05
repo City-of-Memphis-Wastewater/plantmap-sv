@@ -68,7 +68,6 @@ export const GET: RequestHandler = async ({ url }) => {
 	let options;
 	let timeAspects;
 	try {
-		
 		formats = parseFormats(url.searchParams);
 
 		const params = new URLSearchParams(url.searchParams);

@@ -19,9 +19,9 @@ const ReportSchema = z.object({
 					tags: z.array(z.string().min(1)).optional(),
 					tagsFiles: z.array(z.string().min(1)).optional(),
 					start: z.string().optional(),
-                    end: z.string().optional(),
-                    windowDays: z.number().positive().optional(),
-                    datapointCount: z.number().int().positive().optional(),
+					end: z.string().optional(),
+					windowDays: z.number().positive().optional(),
+					datapointCount: z.number().int().positive().optional(),
 					formats: z.array(z.enum(SUPPORTED_DOWNLOAD_FORMATS)).min(1).optional(),
 					secondsBetweenPoints: z.number().int().positive().optional()
 				})

@@ -25,7 +25,7 @@ import type { PlotOptions } from '../plot/types.ts';
 interface DownloadOptions extends PlotOptions {
 	formats: DownloadFormat[];
 	outputDir: string;
-	diagnostic: boolean;
+    diagnostic: boolean;
 }
 
 function printHelp(): void {
@@ -249,10 +249,21 @@ export async function download(args: string[] = []): Promise<void> {
 		console.error(`Tags: ${tags.join(', ')}`);
 		console.error(`Formats: ${options.formats.join(', ')}`);
 
+		const { diagnostic, ...downloadOptions } = options;
+
 		const savedFiles = await downloadFiles({
-			...options,
+			...downloadOptions,
 			tags
 		});
+
+		if (diagnostic) {
+			// Build and save plot diagnostic.
+		}
+
+		//const savedFiles = await downloadFiles({
+		//	...options,
+		//	tags
+		//});
 
 		for (const file of savedFiles) {
 			console.error(`Saved ${file}`);

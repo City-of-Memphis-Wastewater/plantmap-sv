@@ -56,9 +56,8 @@ export async function preparePlot(
 		units
 	});
 
-
 	return {
-		request,
+        //request,
 		values,
 		units,
 		series,

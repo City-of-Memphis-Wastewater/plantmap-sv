@@ -79,12 +79,10 @@ export async function runReport(
 			secondsBetweenPoints: timeAspects.secondsBetweenPoints,
 			formats: download.formats ?? [DEFAULT_DOWNLOAD_FORMAT],
 			outputDir,
-			diagnostic: false,
 			titleOverride
 		});
 
 		attachments.push(...files);
-		
 	}
 
 	if (attachments.length === 0) {
