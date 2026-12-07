@@ -9,4 +9,3 @@ export const HISTORY_WINDOW_SLOTS = 192;
 // Maximum age to search when filling gaps.
 // Optional safety limit, separate from the desired window size.
 export const HISTORY_MAX_LOOKBACK_DAYS = 14;
-

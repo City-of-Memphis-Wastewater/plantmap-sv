@@ -9,7 +9,7 @@
 
 export interface DatabasePayload {
 	sensorId: string;
-    sampledAt: number; // Unix seconds derived from the original EDS timestamp
+	sampledAt: number; // Unix seconds derived from the original EDS timestamp
 	sourceTimestamp: string | null; // Original EDS timestamp
 	databaseTimestamp: number; // Canonical n-minute (n=15, or other) window start.
 	value: number | null;
