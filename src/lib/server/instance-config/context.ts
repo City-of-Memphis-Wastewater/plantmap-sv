@@ -1,5 +1,3 @@
-// src/lib/instance/context.ts
-
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 

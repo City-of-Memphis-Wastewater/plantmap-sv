@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 
-import { instance, demo } from '#lib/instance/context.js';
+import { instance, demo } from './context';
 import { readInstanceFile } from './read';
 
 export function loadGeoJSON(): Promise<string> {
