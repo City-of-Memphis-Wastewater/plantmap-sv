@@ -3,26 +3,17 @@
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 
-const instanceRoot = resolve(
-    homedir(),
-    '.plantmap-sv',
-    'instance'
-);
+const instanceRoot = resolve(homedir(), '.plantmap-sv', 'instance');
 
-const demoRoot = resolve(
-    process.cwd(),
-    'static',
-    'config',
-    'demo'
-);
+const demoRoot = resolve(process.cwd(), 'static', 'config', 'demo');
 
 export const instance = {
-    geojson: resolve(instanceRoot, 'geojson'),
-    sensors: resolve(instanceRoot, 'sensors')
+	geojson: resolve(instanceRoot, 'geojson'),
+	sensors: resolve(instanceRoot, 'sensors')
 };
 
 export const demo = {
-    geojson: resolve(demoRoot, 'geojson', 'plant.geojson'),
-    sensors: resolve(demoRoot, 'sensors', 'sensors.json'),
-    groups: resolve(demoRoot, 'sensors', 'groups.json')
+	geojson: resolve(demoRoot, 'geojson', 'plant.geojson'),
+	sensors: resolve(demoRoot, 'sensors', 'sensors.json'),
+	groups: resolve(demoRoot, 'sensors', 'groups.json')
 };

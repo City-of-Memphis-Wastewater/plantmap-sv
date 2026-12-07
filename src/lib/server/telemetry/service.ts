@@ -1,12 +1,10 @@
-// src/lib/server/telemetry/service.ts
-
-import { readFileSync, existsSync } from 'node:fs';
-import { resolve } from 'node:path';
-
 import { getEdsClient } from '#lib/server/eds/factory.js';
 import { getDatabaseTimestamp } from '#lib/database/time.js';
+
 import type { EdsPointTelemetry } from '#lib/server/eds/types.js';
 import type { SensorNode, TelemetrySnapshot } from '#lib/telemetry/types.js';
+
+import { loadSensors } from '$lib/server/instance-config';
 
 import { persistBatch } from './persistence.ts';
 
@@ -23,6 +21,7 @@ class TelemetryService {
 	private polling = false;
 	private subscribers = new Set<Subscriber>();
 	private lastPersistedDatabaseTimestamp: number | null = null;
+
 	private persistBatchIfNeeded(
 		sensorMap: Record<string, SensorNode>,
 		liveData: Record<string, EdsPointTelemetry>,
@@ -47,24 +46,18 @@ class TelemetryService {
 			);
 		}
 	}
-	private loadSensorMap(): Record<string, SensorNode> {
-		const configPath = resolve(process.cwd(), 'static/config/sensors.json');
 
-		if (!existsSync(configPath)) {
-			throw new Error(`Sensor configuration not found: ${configPath}`);
-		}
-
+	private async loadSensorMap(): Promise<Record<string, SensorNode>> {
 		let parsed: unknown;
 
 		try {
-			parsed = JSON.parse(readFileSync(configPath, 'utf-8'));
+			parsed = JSON.parse(await loadSensors());
 		} catch (error) {
-			throw new Error(
-				`Unable to parse sensor configuration at ${configPath}: ${
-					error instanceof Error ? error.message : String(error)
-				}`,
-				{ cause: error }
-			);
+			if (error instanceof SyntaxError) {
+				throw new Error(`Unable to parse sensor configuration: ${error.message}`, { cause: error });
+			}
+
+			throw error;
 		}
 
 		if (Array.isArray(parsed)) {
@@ -72,7 +65,7 @@ class TelemetryService {
 		}
 
 		if (parsed === null || typeof parsed !== 'object') {
-			throw new Error(`Invalid sensor configuration format: ${configPath}`);
+			throw new Error('Invalid sensor configuration format');
 		}
 
 		return parsed as Record<string, SensorNode>;
@@ -90,7 +83,7 @@ class TelemetryService {
 	private async poll(): Promise<void> {
 		// Configuration errors are reported by pollLoop instead of being
 		// mistaken for an EDS connection failure.
-		const sensorMap = this.loadSensorMap();
+		const sensorMap = await this.loadSensorMap();
 		const sensorIds = Object.keys(sensorMap);
 
 		if (sensorIds.length === 0) {
@@ -109,7 +102,6 @@ class TelemetryService {
 		try {
 			const client = getEdsClient();
 			const liveData = await client.points.getRegex(sensorIds);
-			//console.info('[TelemetryService] Script calculated time:',  timestamp);
 
 			const sensors: SensorNode[] = Object.entries(sensorMap).map(([id, config]) => {
 				const point = liveData[`${id}${client.iessSuffix}`];
