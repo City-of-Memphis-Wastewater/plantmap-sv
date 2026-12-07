@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 const instanceRoot = resolve(homedir(), '.plantmap-sv', 'instance');
 
-const demoRoot = resolve(process.cwd(), 'static', 'config', 'demo');
+const demoRoot = resolve(process.cwd(), 'static', 'instance', 'demo');
 
 export const instance = {
 	geojson: resolve(instanceRoot, 'geojson'),
