@@ -32,18 +32,35 @@
 
 	let { site }: { site: SiteCameraConfig } = $props();
 
-	let hoverInfo = $state<{
-		name: string;
-		value: string;
-		tag: string;
-		x: number;
-		y: number;
-	} | null>(null);
+	type HoverInfo =
+		| {
+				type: 'sensor';
+				name: string;
+				value: string;
+				tag: string;
+				x: number;
+				y: number;
+		  }
+		| {
+				type: 'geojson';
+				name: string;
+				properties: Record<string, unknown>;
+				x: number;
+				y: number;
+		  };
 
-	let hoveredSensor = $derived(hoverInfo ? telemetryStore.sensors[hoverInfo.tag] : undefined);
+	let hoverInfo = $state<HoverInfo | null>(null);
+
+	let hoveredSensor = $derived(
+		hoverInfo?.type === 'sensor' ? telemetryStore.sensors[hoverInfo.tag] : undefined
+	);
 
 	let hoverValue = $derived(
-		hoveredSensor ? `${hoveredSensor.value} ${hoveredSensor.unit}` : (hoverInfo?.value ?? '')
+		hoveredSensor
+			? `${hoveredSensor.value} ${hoveredSensor.unit}`
+			: hoverInfo?.type === 'sensor'
+				? hoverInfo.value
+				: ''
 	);
 
 	let cameraPos = $state({
@@ -310,19 +327,46 @@
 				// Mouse move listener for entity hover and camera position telemetry
 				const handler = new Cesium.ScreenSpaceEventHandler(currentViewer.scene.canvas);
 
+				// ----
 				handler.setInputAction((movement: ScreenSpaceEventHandler.MotionEvent) => {
 					if (showHoverInfo) {
 						const pickedObject = currentViewer.scene.pick(movement.endPosition);
 
 						if (Cesium.defined(pickedObject) && pickedObject.id) {
-							const sensor = pickedObject.id.properties?.sensorData?.getValue();
-							hoverInfo = {
-								name: pickedObject.id.name || pickedObject.id.id,
-								value: sensor ? `${sensor.value} ${sensor.unit}` : 'Entity Selected',
-								tag: sensor?.id ?? pickedObject.id.id.replace(/^sensor-/, ''),
+							const entity = pickedObject.id;
+							const position = {
 								x: movement.endPosition.x,
 								y: movement.endPosition.y
 							};
+
+							const sensor = entity.properties?.sensorData?.getValue(Cesium.JulianDate.now());
+
+							if (sensor) {
+								hoverInfo = {
+									type: 'sensor',
+									name: entity.name || entity.id,
+									value: `${sensor.value} ${sensor.unit}`,
+									tag: sensor.id,
+									...position
+								};
+							} else {
+								const isGeoJson = [...geoJsonLayers.values()].some((dataSource) =>
+									dataSource.entities.contains(entity)
+								);
+
+								if (isGeoJson) {
+									const properties = entity.properties?.getValue(Cesium.JulianDate.now()) ?? {};
+
+									hoverInfo = {
+										type: 'geojson',
+										name: entity.name || entity.id,
+										properties,
+										...position
+									};
+								} else {
+									hoverInfo = null;
+								}
+							}
 						} else {
 							hoverInfo = null;
 						}
@@ -332,6 +376,7 @@
 
 					const cartesian = currentViewer.camera.position;
 					const cartographic = Cesium.Cartographic.fromCartesian(cartesian);
+
 					cameraPos = {
 						lon: Number(Cesium.Math.toDegrees(cartographic.longitude).toFixed(4)),
 						lat: Number(Cesium.Math.toDegrees(cartographic.latitude).toFixed(4)),
@@ -386,7 +431,7 @@
 		{viewMode}
 		{currentBasemap}
 		geojsonLoaded={geoJsonLayers.size > 0}
-		{showGeoJson}
+        showGeoJsonLayers={showGeoJson}
 		{showSensorLabels}
 		{showSensorValues}
 		{showHoverInfo}
@@ -407,7 +452,7 @@
 
 	<!-- Hover Sensor Card -->
 	{#if showHoverInfo && hoverInfo}
-		<HoverTooltip hoverInfo={{ ...hoverInfo, value: hoverValue }} />
+		<HoverTooltip hoverInfo={hoverInfo} />
 	{/if}
 	<!-- Debug Overlay -->
 	{#if showDebugger}

@@ -260,7 +260,9 @@
 					>
 						<span>Plant GeoJSON</span>
 						<span
-							class="text-[10px] font-bold {showGeoJsonLayers ? 'text-emerald-400' : 'text-slate-500'}"
+							class="text-[10px] font-bold {showGeoJsonLayers
+								? 'text-emerald-400'
+								: 'text-slate-500'}"
 						>
 							{showGeoJsonLayers ? 'ON' : 'OFF'}
 						</span>

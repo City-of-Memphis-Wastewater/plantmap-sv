@@ -72,20 +72,16 @@ export async function loadGeoJsonOverlay(
 
 		// Fix fuzzy/grainy label rendering on entities
 		for (const entity of geoJsonDataSource.entities.values) {
-            if (entity.billboard) {
-                entity.billboard = undefined;
+			if (entity.billboard) {
+				entity.billboard = undefined;
 
-                entity.point = new CesiumModule.PointGraphics({
-                    pixelSize: new CesiumModule.ConstantProperty(7),
-                    color: new CesiumModule.ConstantProperty(
-                        CesiumModule.Color.SLATEGRAY
-                    ),
-                    outlineColor: new CesiumModule.ConstantProperty(
-                        CesiumModule.Color.WHITE
-                    ),
-                    outlineWidth: new CesiumModule.ConstantProperty(1)
-                });
-            }
+				entity.point = new CesiumModule.PointGraphics({
+					pixelSize: new CesiumModule.ConstantProperty(7),
+					color: new CesiumModule.ConstantProperty(CesiumModule.Color.SLATEGRAY),
+					outlineColor: new CesiumModule.ConstantProperty(CesiumModule.Color.WHITE),
+					outlineWidth: new CesiumModule.ConstantProperty(1)
+				});
+			}
 
 			if (entity.label) {
 				entity.label.font = new CesiumModule.ConstantProperty(
