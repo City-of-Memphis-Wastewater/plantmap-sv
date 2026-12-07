@@ -397,7 +397,7 @@
 		onZoomIn={zoomIn}
 		onZoomOut={zoomOut}
 		onPanCamera={panCamera}
-		onToggleGeoJson={toggleGeoJson}
+		onToggleGeoJson={handleToggleGeoJson}
 		onToggleSensorLabels={toggleSensorLabels}
 		onToggleSensorValues={toggleSensorValues}
 		onToggleHoverInfo={() => {
