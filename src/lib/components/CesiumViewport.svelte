@@ -52,18 +52,6 @@
 
 	let hoverInfo = $state<HoverInfo | null>(null);
 
-	let hoveredSensor = $derived(
-		hoverInfo?.type === 'sensor' ? telemetryStore.sensors[hoverInfo.tag] : undefined
-	);
-
-	//let hoverValue = $derived(
-	//	hoveredSensor
-	//		? `${hoveredSensor.value} ${hoveredSensor.unit}`
-	//		: hoverInfo?.type === 'sensor'
-	//			? hoverInfo.value
-	//			: ''
-	//);
-
 	let cameraPos = $state({
 		lat: 0,
 		lon: 0,
