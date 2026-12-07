@@ -1,4 +1,4 @@
-import { loadSensors } from '$lib/server/instance-config';
+import { loadSensors } from '#lib/server/instance-config/index.js';
 
 export async function GET() {
 	const data = await loadSensors();

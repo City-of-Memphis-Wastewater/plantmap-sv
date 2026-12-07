@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 
-import { instance, demo } from '$lib/instance/context';
+import { instance, demo } from '#lib/instance/context.js';
 import { readInstanceFile } from './read';
 
 export function loadSensors(): Promise<string> {

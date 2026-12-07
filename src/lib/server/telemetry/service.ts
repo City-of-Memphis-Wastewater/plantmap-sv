@@ -4,7 +4,7 @@ import { getDatabaseTimestamp } from '#lib/database/time.js';
 import type { EdsPointTelemetry } from '#lib/server/eds/types.js';
 import type { SensorNode, TelemetrySnapshot } from '#lib/telemetry/types.js';
 
-import { loadSensors } from '$lib/server/instance-config';
+import { loadSensors } from '#lib/server/instance-config/index.js';
 
 import { persistBatch } from './persistence.ts';
 
