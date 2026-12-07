@@ -61,7 +61,7 @@
 
 		{#if Object.keys(hoverInfo.properties).length > 0}
 			<div class="space-y-1">
-				{#each Object.entries(hoverInfo.properties) as [key, value]}
+				{#each Object.entries(hoverInfo.properties) as [key, value] (key)}
 					{#if value !== null && value !== undefined}
 						<div class="flex justify-between gap-4 text-xs">
 							<span class="text-slate-400">
