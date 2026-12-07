@@ -20,6 +20,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.16] – 2026-12-07
+
+### Changed:
+
+- Adjust instance fallback to app dir over demo for sensors, groups, and geojson.
+
+---
+
 ## [0.0.15] – 2026-12-04
 
 ### Changed:
