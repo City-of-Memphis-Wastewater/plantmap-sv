@@ -1,10 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-//import { readCachedSensorReadings } from '#lib/database';
-//import { readCachedSensorReadings } from '#lib/database/index.ts';
 import { readCachedSensorReadings } from '#lib/database/index.js';
+import { HISTORY_SECONDS } from '#lib/database/context.js';
 
-const HISTORY_SECONDS = 48 * 60 * 60;
+//const HISTORY_SECONDS = 48 * 60 * 60;
 
 export const GET: RequestHandler = ({ url }) => {
 	const sensorId = url.searchParams.get('sensorId')?.trim();
