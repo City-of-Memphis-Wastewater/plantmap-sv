@@ -4,13 +4,14 @@
 	import 'cesium/Build/Cesium/Widgets/widgets.css';
 	import { resolve } from '$app/paths';
 
-	import type { Viewer, GeoJsonDataSource, ScreenSpaceEventHandler } from 'cesium';
+	import type { Viewer, DataSource, ScreenSpaceEventHandler } from 'cesium';
+
 	import type { SiteCameraConfig } from '#lib/cesium/navigation.js';
 
 	type CesiumModule = typeof import('cesium');
 
 	import { telemetryStore } from '#lib/stores/telemetry-client.svelte.js';
-	import { applyBasemap } from '#lib/cesium/layers.js';
+	import { applyBasemap, loadGeoJsonOverlay } from '#lib/cesium/layers.js';
 	import { resetCamera, toggleViewMode } from '#lib/cesium/navigation.js';
 	import { syncSensorEntities } from '#lib/cesium/syncSensors.js';
 
@@ -22,8 +23,9 @@
 	let viewer: Viewer | undefined = $state(undefined);
 	let CesiumModule: CesiumModule | undefined = $state(undefined);
 
-	let geojsonDataSource: GeoJsonDataSource | null = $state(null);
-	let showGeoJson = $state(true);
+	//let geoJsonLayers = new Map<string, DataSource>();
+    let geoJsonLayers = $state(new Map<string, DataSource>());
+    let showGeoJson = $state(true);
 
 	let statusMsg = $state('Initializing WebGL context...');
 	let webGlSupported = $state(true);
@@ -155,15 +157,17 @@
 		}
 	}
 
-	function toggleGeoJson() {
-		if (!geojsonDataSource) {
-			console.warn('GeoJSON DataSource not loaded yet.');
-			return;
-		}
-		geojsonDataSource.show = !geojsonDataSource.show;
-		showGeoJson = geojsonDataSource.show;
-		console.debug(`[Cesium] GeoJSON visibility: ${showGeoJson}`);
-	}
+    // ---
+    function handleToggleGeoJson() {
+            showGeoJson = !showGeoJson;
+
+            for (const dataSource of geoJsonLayers.values()) {
+                    dataSource.show = showGeoJson;
+            }
+
+            console.debug(`[Cesium] GeoJSON visibility: ${showGeoJson}`);
+    }
+    // ---
 
 	function toggleSensorLabels() {
 		showSensorLabels = !showSensorLabels;
@@ -247,18 +251,47 @@
 				currentViewer.scene.screenSpaceCameraController.enableLook = true;
 
 				applyBasemap(currentViewer, CesiumModule, currentBasemap);
+                
+                // -----------------------------------
+                
+                statusMsg = 'Loading GeoJSON layers...';
 
-				statusMsg = 'Loading GeoJSON layer...';
-				const geojson = await Cesium.GeoJsonDataSource.load('/api/config/geojson', {
-					//const geojson = await Cesium.GeoJsonDataSource.load('/config/geojson/plant.geojson', {
-					stroke: Cesium.Color.GREEN,
-					fill: Cesium.Color.BLUE.withAlpha(0.15),
-					strokeWidth: 3
-				});
+                const response = await fetch('/api/config/geojson');
 
-				geojsonDataSource = geojson;
-				await currentViewer.dataSources.add(geojson);
-				geojson.show = showGeoJson;
+                if (!response.ok) {
+                        throw new Error(`GeoJSON request failed: ${response.status}`);
+                }
+
+                const { layers } = (await response.json()) as {
+                        layers: {
+                                id: string;
+                                name: string;
+                                filename: string;
+                                data: string;
+                        }[];
+                };
+
+                for (const layer of layers) {
+                        const dataSource = await loadGeoJsonOverlay(
+                                currentViewer,
+                                Cesium,
+                                layer.data,
+                                layer.id,
+                                layer.name
+                        );
+
+                        if (dataSource) {
+                                dataSource.show = showGeoJson;
+                                geoJsonLayers.set(layer.id, dataSource);
+                        }
+                }
+
+                console.info(
+                        `[Cesium] Loaded ${geoJsonLayers.size} of ${layers.length} GeoJSON layers`,
+                        [...geoJsonLayers.keys()]
+                );
+
+                // -----------------------------------
 
 				if (!isMounted) return;
 
@@ -354,7 +387,7 @@
 		bind:showDebugger
 		{viewMode}
 		{currentBasemap}
-		geojsonLoaded={!!geojsonDataSource}
+		geojsonLoaded={geoJsonLayers.size > 0}
 		{showGeoJson}
 		{showSensorLabels}
 		{showSensorValues}

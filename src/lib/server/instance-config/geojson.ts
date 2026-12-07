@@ -1,8 +1,54 @@
-import { resolve } from 'node:path';
+import { readdir, readFile } from 'node:fs/promises';
+import { basename, extname, resolve } from 'node:path';
 
-import { instance, demo } from './context';
-import { readInstanceFile } from './read';
+import { instance, demo } from './context.js';
 
-export function loadGeoJSON(): Promise<string> {
-	return readInstanceFile(resolve(instance.geojson, 'plant.geojson'), demo.geojson);
+export interface GeoJSONLayer {
+	id: string;
+	name: string;
+	filename: string;
+	data: string;
+}
+
+function createLayer(filename: string, data: string): GeoJSONLayer {
+	const id = basename(filename, extname(filename));
+
+	return {
+		id,
+		name: id.replace(/[_-]+/g, ' '),
+		filename,
+		data
+	};
+}
+
+export async function loadGeoJSON(): Promise<GeoJSONLayer[]> {
+	let files: string[];
+
+	try {
+		files = (await readdir(instance.geojson, { withFileTypes: true }))
+			.filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === '.geojson')
+			.map((entry) => entry.name)
+			.sort((a, b) => a.localeCompare(b));
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+			throw error;
+		}
+
+		files = [];
+	}
+
+	if (files.length === 0) {
+		const filename = 'plant.geojson';
+		const data = await readFile(demo.geojson, 'utf-8');
+
+		return [createLayer(filename, data)];
+	}
+
+	return Promise.all(
+		files.map(async (filename) => {
+			const data = await readFile(resolve(instance.geojson, filename), 'utf-8');
+
+			return createLayer(filename, data);
+		})
+	);
 }
