@@ -25,6 +25,7 @@
 
 	let geoJsonLayers = $state(new Map<string, DataSource>());
 	let showGeoJson = $state(true);
+    let geoJsonLayerCount = $state(0);
 
 	let statusMsg = $state('Initializing WebGL context...');
 	let webGlSupported = $state(true);
@@ -301,6 +302,8 @@
 						geoJsonLayers.set(layer.id, dataSource);
 					}
 				}
+                
+                geoJsonLayerCount = geoJsonLayers.size;
 
 				console.info(`[Cesium] Loaded ${geoJsonLayers.size} of ${layers.length} GeoJSON layers`, [
 					...geoJsonLayers.keys()
@@ -430,7 +433,7 @@
 		bind:showDebugger
 		{viewMode}
 		{currentBasemap}
-		geojsonLoaded={geoJsonLayers.size > 0}
+        geojsonLoaded={geoJsonLayerCount > 0}
         showGeoJsonLayers={showGeoJson}
 		{showSensorLabels}
 		{showSensorValues}
