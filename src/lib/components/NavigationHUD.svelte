@@ -7,7 +7,7 @@
 	let {
 		showNavigation = $bindable(true),
 		geojsonLoaded = false,
-		showGeoJson = false,
+		showGeoJsonLayers = false,
 		showSensorLabels = false,
 		showSensorValues = false,
 		showHoverInfo = true,
@@ -27,7 +27,7 @@
 	}: {
 		showNavigation?: boolean;
 		geojsonLoaded?: boolean;
-		showGeoJson?: boolean;
+		showGeoJsonLayers?: boolean;
 		showSensorLabels?: boolean;
 		showSensorValues?: boolean;
 		showHoverInfo?: boolean;
@@ -260,9 +260,9 @@
 					>
 						<span>Plant GeoJSON</span>
 						<span
-							class="text-[10px] font-bold {showGeoJson ? 'text-emerald-400' : 'text-slate-500'}"
+							class="text-[10px] font-bold {showGeoJsonLayers ? 'text-emerald-400' : 'text-slate-500'}"
 						>
-							{showGeoJson ? 'ON' : 'OFF'}
+							{showGeoJsonLayers ? 'ON' : 'OFF'}
 						</span>
 					</button>
 
