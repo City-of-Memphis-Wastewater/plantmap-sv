@@ -24,8 +24,8 @@
 	let CesiumModule: CesiumModule | undefined = $state(undefined);
 
 	//let geoJsonLayers = new Map<string, DataSource>();
-    let geoJsonLayers = $state(new Map<string, DataSource>());
-    let showGeoJson = $state(true);
+	let geoJsonLayers = $state(new Map<string, DataSource>());
+	let showGeoJson = $state(true);
 
 	let statusMsg = $state('Initializing WebGL context...');
 	let webGlSupported = $state(true);
@@ -157,17 +157,17 @@
 		}
 	}
 
-    // ---
-    function handleToggleGeoJson() {
-            showGeoJson = !showGeoJson;
+	// ---
+	function handleToggleGeoJson() {
+		showGeoJson = !showGeoJson;
 
-            for (const dataSource of geoJsonLayers.values()) {
-                    dataSource.show = showGeoJson;
-            }
+		for (const dataSource of geoJsonLayers.values()) {
+			dataSource.show = showGeoJson;
+		}
 
-            console.debug(`[Cesium] GeoJSON visibility: ${showGeoJson}`);
-    }
-    // ---
+		console.debug(`[Cesium] GeoJSON visibility: ${showGeoJson}`);
+	}
+	// ---
 
 	function toggleSensorLabels() {
 		showSensorLabels = !showSensorLabels;
@@ -251,47 +251,46 @@
 				currentViewer.scene.screenSpaceCameraController.enableLook = true;
 
 				applyBasemap(currentViewer, CesiumModule, currentBasemap);
-                
-                // -----------------------------------
-                
-                statusMsg = 'Loading GeoJSON layers...';
 
-                const response = await fetch('/api/config/geojson');
+				// -----------------------------------
 
-                if (!response.ok) {
-                        throw new Error(`GeoJSON request failed: ${response.status}`);
-                }
+				statusMsg = 'Loading GeoJSON layers...';
 
-                const { layers } = (await response.json()) as {
-                        layers: {
-                                id: string;
-                                name: string;
-                                filename: string;
-                                data: string;
-                        }[];
-                };
+				const response = await fetch('/api/config/geojson');
 
-                for (const layer of layers) {
-                        const dataSource = await loadGeoJsonOverlay(
-                                currentViewer,
-                                Cesium,
-                                layer.data,
-                                layer.id,
-                                layer.name
-                        );
+				if (!response.ok) {
+					throw new Error(`GeoJSON request failed: ${response.status}`);
+				}
 
-                        if (dataSource) {
-                                dataSource.show = showGeoJson;
-                                geoJsonLayers.set(layer.id, dataSource);
-                        }
-                }
+				const { layers } = (await response.json()) as {
+					layers: {
+						id: string;
+						name: string;
+						filename: string;
+						data: string;
+					}[];
+				};
 
-                console.info(
-                        `[Cesium] Loaded ${geoJsonLayers.size} of ${layers.length} GeoJSON layers`,
-                        [...geoJsonLayers.keys()]
-                );
+				for (const layer of layers) {
+					const dataSource = await loadGeoJsonOverlay(
+						currentViewer,
+						Cesium,
+						layer.data,
+						layer.id,
+						layer.name
+					);
 
-                // -----------------------------------
+					if (dataSource) {
+						dataSource.show = showGeoJson;
+						geoJsonLayers.set(layer.id, dataSource);
+					}
+				}
+
+				console.info(`[Cesium] Loaded ${geoJsonLayers.size} of ${layers.length} GeoJSON layers`, [
+					...geoJsonLayers.keys()
+				]);
+
+				// -----------------------------------
 
 				if (!isMounted) return;
 
