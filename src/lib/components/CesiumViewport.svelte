@@ -85,6 +85,14 @@
 		if (!viewer || !CesiumModule) {
 			return;
 		}
+        //console.log(
+        //    '[Telemetry diagnostic]',
+        //    Object.values(telemetryStore.sensors).map((sensor) => ({
+        //        id: sensor.id,
+        //        value: sensor.value,
+        //        type: typeof sensor.value
+        //    }))
+        //);
 
 		syncSensorEntities(
 			viewer,
