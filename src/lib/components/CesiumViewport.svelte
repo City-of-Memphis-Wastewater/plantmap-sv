@@ -25,7 +25,7 @@
 
 	let geoJsonLayers = $state(new Map<string, DataSource>());
 	let showGeoJson = $state(true);
-    let geoJsonLayerCount = $state(0);
+	let geoJsonLayerCount = $state(0);
 
 	let statusMsg = $state('Initializing WebGL context...');
 	let webGlSupported = $state(true);
@@ -85,14 +85,14 @@
 		if (!viewer || !CesiumModule) {
 			return;
 		}
-        //console.log(
-        //    '[Telemetry diagnostic]',
-        //    Object.values(telemetryStore.sensors).map((sensor) => ({
-        //        id: sensor.id,
-        //        value: sensor.value,
-        //        type: typeof sensor.value
-        //    }))
-        //);
+		//console.log(
+		//    '[Telemetry diagnostic]',
+		//    Object.values(telemetryStore.sensors).map((sensor) => ({
+		//        id: sensor.id,
+		//        value: sensor.value,
+		//        type: typeof sensor.value
+		//    }))
+		//);
 
 		syncSensorEntities(
 			viewer,
@@ -310,8 +310,8 @@
 						geoJsonLayers.set(layer.id, dataSource);
 					}
 				}
-                
-                geoJsonLayerCount = geoJsonLayers.size;
+
+				geoJsonLayerCount = geoJsonLayers.size;
 
 				console.info(`[Cesium] Loaded ${geoJsonLayers.size} of ${layers.length} GeoJSON layers`, [
 					...geoJsonLayers.keys()
@@ -441,8 +441,8 @@
 		bind:showDebugger
 		{viewMode}
 		{currentBasemap}
-        geojsonLoaded={geoJsonLayerCount > 0}
-        showGeoJsonLayers={showGeoJson}
+		geojsonLoaded={geoJsonLayerCount > 0}
+		showGeoJsonLayers={showGeoJson}
 		{showSensorLabels}
 		{showSensorValues}
 		{showHoverInfo}
@@ -463,7 +463,7 @@
 
 	<!-- Hover Sensor Card -->
 	{#if showHoverInfo && hoverInfo}
-		<HoverTooltip hoverInfo={hoverInfo} />
+		<HoverTooltip {hoverInfo} />
 	{/if}
 	<!-- Debug Overlay -->
 	{#if showDebugger}
