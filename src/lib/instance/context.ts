@@ -1,2 +1,28 @@
-export const demo_sensors_path = 'static/config/sensors.json';
-export const demo_geojson_path = '/config/geojson/plant.geojson';
+// src/lib/instance/context.ts
+
+import { homedir } from 'node:os';
+import { resolve } from 'node:path';
+
+const instanceRoot = resolve(
+    homedir(),
+    '.plantmap-sv',
+    'instance'
+);
+
+const demoRoot = resolve(
+    process.cwd(),
+    'static',
+    'config',
+    'demo'
+);
+
+export const instance = {
+    geojson: resolve(instanceRoot, 'geojson'),
+    sensors: resolve(instanceRoot, 'sensors')
+};
+
+export const demo = {
+    geojson: resolve(demoRoot, 'geojson', 'plant.geojson'),
+    sensors: resolve(demoRoot, 'sensors', 'sensors.json'),
+    groups: resolve(demoRoot, 'sensors', 'groups.json')
+};
