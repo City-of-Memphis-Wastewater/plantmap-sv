@@ -23,7 +23,6 @@
 	let viewer: Viewer | undefined = $state(undefined);
 	let CesiumModule: CesiumModule | undefined = $state(undefined);
 
-	//let geoJsonLayers = new Map<string, DataSource>();
 	let geoJsonLayers = $state(new Map<string, DataSource>());
 	let showGeoJson = $state(true);
 
