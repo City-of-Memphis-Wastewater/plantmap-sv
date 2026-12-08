@@ -5,12 +5,10 @@ import { MemphisEnv } from 'memphis-settings';
 const env = new MemphisEnv();
 const instance_dir = env.value('PLANTMAP_INSTANCE_DIR');
 
-const configuredInstanceDir =
-    typeof instance_dir === 'string' ? instance_dir.trim() : '';
+const configuredInstanceDir = typeof instance_dir === 'string' ? instance_dir.trim() : '';
 
 const instanceRoot = resolve(
-    configuredInstanceDir ||
-        resolve(homedir(), '.plantmap-sv', 'instance')
+	configuredInstanceDir || resolve(homedir(), '.plantmap-sv', 'instance')
 );
 
 const demoRoot = resolve(process.cwd(), 'static', 'instance', 'demo');
