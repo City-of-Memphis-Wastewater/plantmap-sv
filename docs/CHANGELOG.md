@@ -24,7 +24,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ### Changed:
 
-- Adjust instance fallback to app dir over demo for sensors, groups, and geojson.
+- Adjust instance fallback to app dir over demo for sensors, groups, and geojson. Separation for security.
 - Import multiple geojson files, rather than just plant.geojson.
 
 ---
