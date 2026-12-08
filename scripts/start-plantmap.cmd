@@ -4,6 +4,7 @@ setlocal
 set "SCRIPTDIR=%~dp0"
 set "APPDIR=%SCRIPTDIR%.."
 set "LOGFILE=%SCRIPTDIR%log-start.txt"
+set "PLANTMAP_INSTANCE_DIR=C:\Users\GEORGE.BENNETT\.plantmap-sv\instance"
 
 cd /d "%APPDIR%"
 if errorlevel 1 (
