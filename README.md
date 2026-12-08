@@ -22,7 +22,10 @@ npx plantmap-sv setup
 
 ## Plant Configuration
 
-Edit the `static/config/sensors.json` file to reflect the sensor location and Ovation IDCS values for your plant.
+Do not edit the `static/instance/demo/sensors/sensors.json` file to reflect the sensor location and Ovation IDCS values for your plant.
+Rather, build a comparable file in `~/.plantmap-sv/instance/sensors/sensors.json` representing your tags for your plant.
+
+For GeoJSON assets, put them in `~/.plantmap-sv/instance/geojson/`.
 
 Your Emerson Ovation EDS machine must expose the EDS SOAP API.
 
@@ -50,7 +53,7 @@ node build
 
 The production server listens on the port configured by the SvelteKit/Node adapter.
 
-## Edge Cases, GeoJSON
+## Edge Cases, Instance Assets
 
 Maybe your server requires a priveleged user for Task Scheduler, differing from the user implementing the software.
 This has been known to cause issues with geojson assets loading from the proper app data directory.
