@@ -6,18 +6,22 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
-- geojson to app dir with static fallback and config suppression of static fallback.
 - proper local cache db backfill
-- exploded view with traces
 - bad quality, appended red B letter
 - run boolean represented as color
-- reporting
 - 2D status in Nav HUD
 - chart title and chart units
 - add report group names to json
 - filenaming for exorts based on report groupnof available
-- diagnostic to caller side
-- Dev finds geojson and sensors on windows but build prod does not.
+
+---
+
+## [0.0.17] – 2026-12-07
+
+### Changed:
+
+- Explicitly identify user app data instance folder in .env file so that geojson assets load even when a task is scheduled from another user.
+- GeoJSON is succeeding.
 
 ---
 
