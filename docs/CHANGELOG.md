@@ -17,6 +17,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - add report group names to json
 - filenaming for exorts based on report groupnof available
 - diagnostic to caller side
+- Dev finds geojson and sensors on windows but build prod does not.
 
 ---
 
