@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, extname, resolve } from 'node:path';
+import { homedir } from 'node:os';
 
 import { instance, demo } from './context.js';
 
@@ -25,20 +26,32 @@ export async function loadGeoJSON(): Promise<GeoJSONLayer[]> {
 	let files: string[];
 
 	try {
-	    console.log('[GeoJSON diagnostic]', {
-            pid: process.pid,
-            cwd: process.cwd(),
-            home: homedir(),
-            directory: instance.geojson
-        });
-		files = (await readdir(instance.geojson, { withFileTypes: true }))
+		console.log('[GeoJSON diagnostic]', {
+			pid: process.pid,
+			cwd: process.cwd(),
+			home: homedir(),
+			directory: instance.geojson
+		});
+
+		const entries = await readdir(instance.geojson, { withFileTypes: true });
+
+		console.log(
+			'[GeoJSON diagnostic] entries:',
+			entries.map((entry) => ({
+				name: entry.name,
+				isFile: entry.isFile()
+			}))
+		);
+
+		files = entries
 			.filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === '.geojson')
 			.map((entry) => entry.name)
 			.sort((a, b) => a.localeCompare(b));
-		console.log('[GeoJSON diagnostic] entries:', entries.map(e => e.name));
-        console.log('[GeoJSON diagnostic] matched:', files);
 
+		console.log('[GeoJSON diagnostic] matched:', files);
 	} catch (error) {
+		console.error('[GeoJSON diagnostic] directory read failed:', error);
+
 		if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
 			throw error;
 		}
