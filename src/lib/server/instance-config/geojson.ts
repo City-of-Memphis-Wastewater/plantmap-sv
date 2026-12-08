@@ -25,10 +25,19 @@ export async function loadGeoJSON(): Promise<GeoJSONLayer[]> {
 	let files: string[];
 
 	try {
+	    console.log('[GeoJSON diagnostic]', {
+            pid: process.pid,
+            cwd: process.cwd(),
+            home: homedir(),
+            directory: instance.geojson
+        });
 		files = (await readdir(instance.geojson, { withFileTypes: true }))
 			.filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === '.geojson')
 			.map((entry) => entry.name)
 			.sort((a, b) => a.localeCompare(b));
+		console.log('[GeoJSON diagnostic] entries:', entries.map(e => e.name));
+        console.log('[GeoJSON diagnostic] matched:', files);
+
 	} catch (error) {
 		if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
 			throw error;
