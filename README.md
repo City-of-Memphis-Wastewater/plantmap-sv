@@ -50,9 +50,16 @@ node build
 
 The production server listens on the port configured by the SvelteKit/Node adapter.
 
-Bun may also be used as an alternative JavaScript runtime/package manager where available.
+## Edge Cases, GeoJSON
 
-The application does not require Bun.
+Maybe your server requires a priveleged user for Task Scheduler, differing from the user implementing the software.
+This has been known to cause issues with geojson assets loading from the proper app data directory.
+
+To resolve this, identify the instance assets exlicity in a `.env` file, like this:
+
+```.env
+PLANTMAP_INSTANCE_DIR=C:\Users\EditingUser\.plantmap-sv\instance
+```
 
 ## Dependencies
 
