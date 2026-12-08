@@ -1,8 +1,14 @@
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 
+import { MemphisEnv } from "memphis-settings";
+const env = new MemphisEnv();
+
+// Get
+const instance_dir = env.getValue("PLANTMAP_INSTANCE_DIR");
+
 const instanceRoot = resolve(
-	process.env.PLANTMAP_INSTANCE_DIR?.trim() || resolve(homedir(), '.plantmap-sv', 'instance')
+    instance_dir?.trim() || resolve(homedir(), '.plantmap-sv', 'instance')
 );
 
 const demoRoot = resolve(process.cwd(), 'static', 'instance', 'demo');
