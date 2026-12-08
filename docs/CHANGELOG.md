@@ -13,6 +13,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - chart title and chart units
 - add report group names to json
 - filenaming for exorts based on report groupnof available
+- dockerize
 
 ---
 
