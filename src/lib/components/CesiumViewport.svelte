@@ -234,17 +234,37 @@
 					clientHeight: container.clientHeight,
 					rect: container.getBoundingClientRect()
 				});
+				
 				viewer = new Cesium.Viewer(container, {
-					baseLayerPicker: false,
-					animation: false,
-					timeline: false,
-					infoBox: false,
-					geocoder: false,
-					homeButton: false,
-					sceneModePicker: false,
-					navigationHelpButton: false,
-					selectionIndicator: false
-				});
+                    baseLayerPicker: false,
+                    animation: false,
+                    timeline: false,
+                    infoBox: false,
+                    geocoder: false,
+                    homeButton: false,
+                    sceneModePicker: false,
+                    navigationHelpButton: false,
+                    selectionIndicator: false,
+
+                    // Render at the device's native pixel density.
+                    useBrowserRecommendedResolution: false,
+                    resolutionScale: 1.0
+                });
+                console.log('[Cesium] Graphics diagnostics', {
+                    devicePixelRatio: window.devicePixelRatio,
+                    resolutionScale: viewer.resolutionScale,
+                    useBrowserRecommendedResolution: viewer.useBrowserRecommendedResolution,
+                    canvas: {
+                        width: viewer.scene.canvas.width,
+                        height: viewer.scene.canvas.height,
+                        cssWidth: viewer.scene.canvas.getBoundingClientRect().width,
+                        cssHeight: viewer.scene.canvas.getBoundingClientRect().height
+                    },
+                    drawingBuffer: {
+                        width: viewer.scene.drawingBufferWidth,
+                        height: viewer.scene.drawingBufferHeight
+                    }
+                });
 				const currentViewer = viewer;
 				console.log('[Cesium] container after Viewer', {
 					clientWidth: container.clientWidth,
