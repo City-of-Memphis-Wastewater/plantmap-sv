@@ -17,6 +17,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.18] – 2026-12-xx
+
+### Changed:
+
+- Sharpen viewport graphics resolution in viewer instance.
+
+---
+
 ## [0.0.17] – 2026-12-07
 
 ### Changed:
