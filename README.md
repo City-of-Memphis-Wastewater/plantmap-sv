@@ -76,7 +76,7 @@ Nested folders within this directory will not be used for geojson loading, so fi
 
 ### Emerson Ovation EDS
 
-Your Emerson Ovation EDS machine must expose the EDS SOAP API, typically on port 43080.
+This applciation is made to work smoothly with an existing Emerson Ovation EDS server. Your EDS server must expose the EDS SOAP API, typically on port 43080.
 
 Configure the EDS connection and other application settings through the PlantMap setup process.
 
