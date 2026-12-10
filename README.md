@@ -19,10 +19,6 @@ plantmap-sv setup
 
 The setup process creates the application configuration and secret storage in your user application directory, `~/.plantmap-sv/`.
 
-```bash
-plantmap-sv --help
-```
-
 ### Sensor Configuration
 
 Create your plant's sensor configuration at:
@@ -31,7 +27,34 @@ Create your plant's sensor configuration at:
 ~/.plantmap-sv/instance/sensors/sensors.json
 ```
 
-Use the example configuration distributed with PlantMap as a reference for defining your own sensors.
+Use the example configuration distributed with PlantMap as a reference for defining your own sensors. It should look like this:
+
+```json
+{
+"M100FI": {
+"id": "M100FI",
+"name": "Plant Influent",
+"lat":  35.071853,
+"lon": -90.154216,
+"altitude": -12,
+"value": 66.7,
+"unit": "MGD",
+"precision": 2,
+"status": "normal"
+},
+"FI8001": {
+"id": "FI8001",
+"name": "Plant Effluent",
+"lat": 35.071363,
+"lon": -90.160027,
+"altitude": 4,
+"value": 55.4,
+"unit": "MGD",
+"precision": 2,
+"status": "normal"
+}
+}
+```
 
 Each sensor associates its geographic location with its corresponding Emerson Ovation IDCS tag and other metadata.
 
