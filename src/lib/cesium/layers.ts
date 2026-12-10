@@ -7,14 +7,14 @@ const GEOJSON_LAYER_COLORS = [
 	'#FFD166', // Amber
 	'#06D6A0', // Teal green
 	'#EF476F', // Rose
-	'#118AB2', // Blue
+	//'#118AB2', // Blue
 	'#A78BFA', // Violet
 	'#F4A261', // Orange
 	'#E9C46A', // Gold
 	'#4CC9F0', // Cyan
 	'#F72585', // Magenta
 	'#90BE6D', // Green
-	'#577590', // Steel blue
+	//'#577590', // Steel blue
 	'#FF9F1C' // Orange yellow
 ] as const;
 
