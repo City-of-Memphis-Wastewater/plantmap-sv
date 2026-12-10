@@ -9,6 +9,7 @@ Instead of blocky, proprietary SCADA graphics that are limited to a few expensiv
 **Emerson Ovation users:** PlantMap is free, open-source, permissively licensed, and configurable for your facility.
 
 ## Installation from npm
+
 ```bash
 npm install --global plantmap-sv
 plantmap-sv --version
