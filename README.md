@@ -6,38 +6,145 @@ City of Memphis Wastewater is now self-hosting an instance of plantmap-sv, for T
 
 Instead of blocky, proprietary SCADA graphics that are limited to a few expensive workstations, we can now give operators something intuitive that they can see on their phones and laptops.
 
-Emerson Ovation users, notice that the project is free, open-source, permissively licensed, and configurable.
+**Emerson Ovation users:** PlantMap is free, open-source, permissively licensed, and configurable for your facility.
 
-## Setup
+## Installation from npm
+```bash
+npm install --global plantmap-sv
+plantmap-sv --version
+plantmap-sv --help
+plantmap-sv setup
+```
 
-Setup config and secret values via CLI prompt, using `memphis-config` and `memphis-secret` libraries.
+The setup process creates the application configuration and secret storage in your user application directory, `~/.plantmap-sv/`.
+
+```bash
+plantmap-sv --help
+```
+
+### Sensor Configuration
+
+Create your plant's sensor configuration at:
+
+```text
+~/.plantmap-sv/instance/sensors/sensors.json
+```
+
+Use the example configuration distributed with PlantMap as a reference for defining your own sensors.
+
+Each sensor associates its geographic location with its corresponding Emerson Ovation IDCS tag and other metadata.
+
+**Do not modify the bundled demo configuration** at `static/instance/demo/sensors/sensors.json` to represent your plant.
+
+### GeoJSON Assets
+
+Place plant-specific GeoJSON files in:
+
+```text
+~/.plantmap-sv/instance/geojson/
+```
+
+These assets are loaded by the application independently of the source installation.
+
+### Emerson Ovation EDS
+
+Your Emerson Ovation EDS machine must expose the EDS SOAP API.
+
+Configure the EDS connection and other application settings through the PlantMap setup process.
+
+## Running PlantMap
+
+The CLI can be used to run a local development instance or start the production application.
+
+### Development
+
+To launch the local development server:
+
+```bash
+plantmap-sv start --dev
+```
+
+This starts the development application and opens the local PlantMap interface in your browser.
+
+### Production
+
+To start the production application:
+
+```bash
+plantmap-sv start
+```
+
+The production server uses the configured application settings and listens on its configured port.
+
+The server can be hosted on a dedicated machine within your facility's network, making PlantMap available to other authorized devices.
+
+## Command-Line Interface
+
+The PlantMap CLI also provides operational tools independent of starting the application server.
+
+```bash
+plantmap-sv --help
+```
+
+Available commands:
+
+| Command    | Description                                                                          |
+| ---------- | ------------------------------------------------------------------------------------ |
+| `start`    | Start the production or development server.                                          |
+| `setup`    | Configure PlantMap.                                                                  |
+| `plot`     | Generate a plot URL from plant tags and time parameters, and launch it in a browser. |
+| `download` | Download plant telemetry for specified tags and time parameters.                     |
+| `secret`   | List secrets stored in the application directory.                                    |
+| `config`   | List configuration values stored in the application directory.                       |
+| `status`   | Query the configured application's status endpoint.                                  |
+| `email`    | Send a file to a configured recipient using Gmail settings.                          |
+| `report`   | Run configured data downloads and email the resulting attachments.                   |
+| `help`     | Display CLI usage information.                                                       |
+
+### Plotting and Downloads
+
+PlantMap can be used as a command-line telemetry client without requiring the user to navigate the application manually.
+
+The `plot` command generates a URL from selected plant tags and time parameters, then launches the browser.
+
+Depending on the configured application endpoints, plots can be opened against either:
+
+- A locally running development instance.
+- A separately hosted PlantMap server.
+
+The `download` command retrieves historical plant telemetry for specified tags and time parameters.
+
+Additional options are available through individual command help:
+
+```bash
+plantmap-sv plot --help
+plantmap-sv download --help
+plantmap-sv status --help
+plantmap-sv report --help
+```
+
+### Status and Reporting
+
+The CLI can query the configured PlantMap server's status endpoint, allowing operators and administrators to check application availability.
+
+The reporting functionality provides a unified way to configure telemetry downloads and email their resulting files.
+
+Reports support configurable tags, time ranges, sampling intervals, output formats, and email delivery.
+
+## Run from Source Code
+
+The PlantMap source repository is available on GitHub:
+
+[https://github.com/City-of-Memphis-Wastewater/plantmap-sv](https://github.com/City-of-Memphis-Wastewater/plantmap-sv)
+
+To work on the application itself:
 
 ```bash
 git clone https://github.com/City-of-Memphis-Wastewater/plantmap-sv.git
 cd plantmap-sv
 npm install
-npm link
-npx plantmap-sv setup
-```
-
-## Plant Configuration
-
-Do not edit the `static/instance/demo/sensors/sensors.json` file to reflect the sensor location and Ovation IDCS values for your plant.
-Rather, build a comparable file in `~/.plantmap-sv/instance/sensors/sensors.json` representing your tags for your plant.
-
-For GeoJSON assets, put them in `~/.plantmap-sv/instance/geojson/`.
-
-Your Emerson Ovation EDS machine must expose the EDS SOAP API.
-
-## Development
-
-Run the SvelteKit development server:
-
-```bash
 npm run dev
 ```
-
-## Production
 
 Build the application:
 
@@ -45,24 +152,29 @@ Build the application:
 npm run build
 ```
 
-Start the production server:
+The production build can also be started directly using the Node adapter:
 
 ```bash
 node build
 ```
 
-The production server listens on the port configured by the SvelteKit/Node adapter.
+## Instance Paths and Deployment Considerations
 
-## Edge Cases, Instance Assets
+PlantMap normally resolves its application data directory relative to the configured user environment.
 
-Maybe your server requires a priveleged user for Task Scheduler, differing from the user implementing the software.
-This has been known to cause issues with geojson assets loading from the proper app data directory.
+On Windows deployments, the account running the application may differ from the account used to configure PlantMap.
 
-To resolve this, identify the instance assets exlicity in a `.env` file, like this:
+For example, a Windows Task Scheduler service may run under a privileged account while the application was initially configured by another user.
 
-```.env
+This can result in PlantMap looking for plant-specific assets in the wrong user directory.
+
+If necessary, explicitly identify the instance directory using an environment variable:
+
+```dotenv
 PLANTMAP_INSTANCE_DIR=C:\Users\EditingUser\.plantmap-sv\instance
 ```
+
+Ensure the account running the application has appropriate permissions to access the configured instance directory.
 
 ## Dependencies
 
