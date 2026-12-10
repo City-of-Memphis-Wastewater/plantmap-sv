@@ -19,6 +19,8 @@ plantmap-sv setup
 
 The setup process creates the application configuration and secret storage in your user application directory, `~/.plantmap-sv/`.
 
+Configuration can be edited directly at `~/.plantmap-sv/.memphis-config/values.json`.
+
 ### Sensor Configuration
 
 Create your plant's sensor configuration at:
@@ -74,9 +76,11 @@ Nested folders within this directory will not be used for geojson loading, so fi
 
 ### Emerson Ovation EDS
 
-Your Emerson Ovation EDS machine must expose the EDS SOAP API.
+Your Emerson Ovation EDS machine must expose the EDS SOAP API, typically on port 43080.
 
 Configure the EDS connection and other application settings through the PlantMap setup process.
+
+This application uses http protocol, not https.
 
 ## Running PlantMap
 
