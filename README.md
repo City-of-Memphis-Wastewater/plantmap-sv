@@ -223,6 +223,12 @@ Self-hosted and configured instance of `plantmap-sv` for T.E. Maxson Wastewater 
 <img src="https://raw.githubusercontent.com/City-of-Memphis-Wastewater/plantmap-sv/main/assets/plantmap-sv-v0.0.08-maxson.png" width="900">
 </p>
 
+<br>
+<p align="center">
+<img src="https://raw.githubusercontent.com/City-of-Memphis-Wastewater/plantmap-sv/main/assets/plantmap-screenshot-geojson-121026.png" width="900">
+</p>
+
+
 ## Source
 
 https://github.com/City-of-Memphis-Wastewater/plantmap-sv
