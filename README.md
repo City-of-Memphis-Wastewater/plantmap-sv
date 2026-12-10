@@ -33,28 +33,28 @@ Use the example configuration distributed with PlantMap as a reference for defin
 
 ```json
 {
-"M100FI": {
-"id": "M100FI",
-"name": "Plant Influent",
-"lat":  35.071853,
-"lon": -90.154216,
-"altitude": -12,
-"value": 66.7,
-"unit": "MGD",
-"precision": 2,
-"status": "normal"
-},
-"FI8001": {
-"id": "FI8001",
-"name": "Plant Effluent",
-"lat": 35.071363,
-"lon": -90.160027,
-"altitude": 4,
-"value": 55.4,
-"unit": "MGD",
-"precision": 2,
-"status": "normal"
-}
+	"M100FI": {
+		"id": "M100FI",
+		"name": "Plant Influent",
+		"lat": 35.071853,
+		"lon": -90.154216,
+		"altitude": -12,
+		"value": 66.7,
+		"unit": "MGD",
+		"precision": 2,
+		"status": "normal"
+	},
+	"FI8001": {
+		"id": "FI8001",
+		"name": "Plant Effluent",
+		"lat": 35.071363,
+		"lon": -90.160027,
+		"altitude": 4,
+		"value": 55.4,
+		"unit": "MGD",
+		"precision": 2,
+		"status": "normal"
+	}
 }
 ```
 
