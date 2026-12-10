@@ -106,7 +106,7 @@ plantmap-sv start
 
 The production server uses the configured application settings and listens on its configured port.
 
-The server can be hosted on a dedicated machine within your facility's network, making PlantMap available to other authorized devices.
+The server can be hosted on a dedicated machine within your facility's network, making PlantMap available to other authorized devices. It is recommended that this application is run on the EDS server itself as an additional service.
 
 ## Command-Line Interface
 
