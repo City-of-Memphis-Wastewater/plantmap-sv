@@ -70,6 +70,8 @@ Place plant-specific GeoJSON files in:
 
 These assets are loaded by the application independently of the source installation.
 
+Nested folders within this directory will not be used for geojson loading, so files can be suppressed by adding them to a directory like `~/.plantmap-sv/instance/geojson/hide/`.
+
 ### Emerson Ovation EDS
 
 Your Emerson Ovation EDS machine must expose the EDS SOAP API.
