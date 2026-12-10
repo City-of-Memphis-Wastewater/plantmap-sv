@@ -4,28 +4,28 @@ import type { Viewer, DataSource } from 'cesium';
 type CesiumModule = typeof import('cesium');
 
 const GEOJSON_LAYER_COLORS = [
-    '#FFD166', // Amber
-    '#06D6A0', // Teal green
-    '#EF476F', // Rose
-    '#118AB2', // Blue
-    '#A78BFA', // Violet
-    '#F4A261', // Orange
-    '#E9C46A', // Gold
-    '#4CC9F0', // Cyan
-    '#F72585', // Magenta
-    '#90BE6D', // Green
-    '#577590', // Steel blue
-    '#FF9F1C'  // Orange yellow
+	'#FFD166', // Amber
+	'#06D6A0', // Teal green
+	'#EF476F', // Rose
+	'#118AB2', // Blue
+	'#A78BFA', // Violet
+	'#F4A261', // Orange
+	'#E9C46A', // Gold
+	'#4CC9F0', // Cyan
+	'#F72585', // Magenta
+	'#90BE6D', // Green
+	'#577590', // Steel blue
+	'#FF9F1C' // Orange yellow
 ] as const;
 
 function getGeoJsonLayerColor(id: string): string {
-    let hash = 0;
+	let hash = 0;
 
-    for (const char of id) {
-        hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-    }
+	for (const char of id) {
+		hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+	}
 
-    return GEOJSON_LAYER_COLORS[hash % GEOJSON_LAYER_COLORS.length];
+	return GEOJSON_LAYER_COLORS[hash % GEOJSON_LAYER_COLORS.length];
 }
 
 export function applyBasemap(
@@ -95,9 +95,7 @@ export async function loadGeoJsonOverlay(
 
 		geoJsonDataSource.name = name;
 
-        const layerColor = CesiumModule.Color.fromCssColorString(
-            getGeoJsonLayerColor(id)
-        );
+		const layerColor = CesiumModule.Color.fromCssColorString(getGeoJsonLayerColor(id));
 
 		// Fix fuzzy/grainy label rendering on entities
 		for (const entity of geoJsonDataSource.entities.values) {
@@ -129,20 +127,20 @@ export async function loadGeoJsonOverlay(
 					new CesiumModule.NearFarScalar(150, 1.0, 2000, 0.5)
 				);
 			}
-            
-            if (entity.polyline) {
-                entity.polyline.material = new CesiumModule.ColorMaterialProperty(layerColor);
-                entity.polyline.width = new CesiumModule.ConstantProperty(3);
-            }
 
-            if (entity.polygon) {
-                entity.polygon.material = new CesiumModule.ColorMaterialProperty(
-                    layerColor.withAlpha(0.25)
-                );
+			if (entity.polyline) {
+				entity.polyline.material = new CesiumModule.ColorMaterialProperty(layerColor);
+				entity.polyline.width = new CesiumModule.ConstantProperty(3);
+			}
 
-                entity.polygon.outline = new CesiumModule.ConstantProperty(true);
-                entity.polygon.outlineColor = new CesiumModule.ConstantProperty(layerColor);
-            }
+			if (entity.polygon) {
+				entity.polygon.material = new CesiumModule.ColorMaterialProperty(
+					layerColor.withAlpha(0.25)
+				);
+
+				entity.polygon.outline = new CesiumModule.ConstantProperty(true);
+				entity.polygon.outlineColor = new CesiumModule.ConstantProperty(layerColor);
+			}
 		}
 
 		await viewer.dataSources.add(geoJsonDataSource);

@@ -10,17 +10,13 @@ const configured = env.value('PLANTMAP_INSTANCE_DIR');
 const defaultRoot = resolve(homedir(), '.plantmap-sv', 'instance');
 
 const configuredRoot =
-    typeof configured === 'string' && configured.trim()
-        ? resolve(configured.trim())
-        : '';
+	typeof configured === 'string' && configured.trim() ? resolve(configured.trim()) : '';
 
 const instanceRoot =
-    configuredRoot &&
-    existsSync(configuredRoot) &&
-    statSync(configuredRoot).isDirectory()
-        ? configuredRoot
-        : defaultRoot;
-        
+	configuredRoot && existsSync(configuredRoot) && statSync(configuredRoot).isDirectory()
+		? configuredRoot
+		: defaultRoot;
+
 const demoRoot = resolve(process.cwd(), 'static', 'instance', 'demo');
 
 export const instance = {
