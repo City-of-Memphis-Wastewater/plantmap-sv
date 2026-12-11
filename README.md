@@ -235,7 +235,7 @@ Self-hosted and configured instance of `plantmap-sv` for T.E. Maxson Wastewater 
 
 ## URLs
 
-Downloading and plotting is made easily repeatable through the URL formats available. 
+Downloading and plotting is made easily repeatable through the URL formats available.
 
 Use date ranges, or use the days attribute to create an easily clickable and reusable URL.
 
