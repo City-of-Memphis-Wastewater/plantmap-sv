@@ -60,6 +60,9 @@ Use the example configuration distributed with PlantMap as a reference for defin
 
 Each sensor associates its geographic location with its corresponding Emerson Ovation IDCS tag and other metadata.
 
+The value atrribute is the default fallback value if the ED API call is unsuccessful.
+
+Ideally in the future more of the point configuration can be pulled from the Ovation system.
 **Do not modify the bundled demo configuration** at `static/instance/demo/sensors/sensors.json` to represent your plant.
 
 ### GeoJSON Assets
@@ -76,7 +79,7 @@ Nested folders within this directory will not be used for geojson loading, so fi
 
 ### Emerson Ovation EDS
 
-This applciation is made to work smoothly with an existing Emerson Ovation EDS server. Your EDS server must expose the EDS SOAP API, typically on port 43080.
+This application is made to work smoothly with an existing Emerson Ovation EDS server. Your EDS server must expose the EDS SOAP API, typically on port 43080.
 
 Configure the EDS connection and other application settings through the PlantMap setup process.
 
