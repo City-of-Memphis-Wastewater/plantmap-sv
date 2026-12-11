@@ -247,10 +247,10 @@
 					selectionIndicator: false,
 
 					// Render at the device's native pixel density.
-					useBrowserRecommendedResolution: false,
+					useBrowserRecommendedResolution: false
 				});
 
-                viewer.resolutionScale = 1.0;
+				viewer.resolutionScale = 1.0;
 
 				console.log('[Cesium] Graphics diagnostics', {
 					devicePixelRatio: window.devicePixelRatio,
