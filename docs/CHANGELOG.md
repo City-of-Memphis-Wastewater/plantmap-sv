@@ -17,6 +17,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.25] – 2026-12-11
+
+### Added:
+
+- Log earlier in start CLI command, with try/catch.
+
+---
+
 ## [0.0.24] – 2026-12-11
 
 ### Added:
