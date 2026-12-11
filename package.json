@@ -19,7 +19,7 @@
 		"build": "vite build",
 		"copy:cesium": "node scripts/copy-cesium.mjs",
 		"prepack": "npm run copy:cesium",
-        "start": "node build",
+		"start": "node build",
 		"plantmap-sv": "tsx bin/plantmap-sv.js",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync",
