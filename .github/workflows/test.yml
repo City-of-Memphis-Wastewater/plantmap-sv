@@ -23,4 +23,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - run: npm run lint
+      - run: npm run copy:cesium
       - run: npm run build
