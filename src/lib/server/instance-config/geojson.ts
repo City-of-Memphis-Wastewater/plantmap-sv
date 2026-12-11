@@ -26,30 +26,30 @@ export async function loadGeoJSON(): Promise<GeoJSONLayer[]> {
 	let files: string[];
 
 	try {
-		console.log('[GeoJSON diagnostic]', {
-			pid: process.pid,
-			cwd: process.cwd(),
-			home: homedir(),
-			directory: instance.geojson
-		});
+		//console.log('[GeoJSON diagnostic]', {
+		//	pid: process.pid,
+		//	cwd: process.cwd(),
+		//	home: homedir(),
+		//	directory: instance.geojson
+		//});
 
 		await mkdir(instance.geojson, { recursive: true });
 		const entries = await readdir(instance.geojson, { withFileTypes: true });
 
-		console.log(
-			'[GeoJSON diagnostic] entries:',
-			entries.map((entry) => ({
-				name: entry.name,
-				isFile: entry.isFile()
-			}))
-		);
+		//console.log(
+		//	'[GeoJSON diagnostic] entries:',
+		//	entries.map((entry) => ({
+		//		name: entry.name,
+		//		isFile: entry.isFile()
+		//	}))
+		//);
 
 		files = entries
 			.filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === '.geojson')
 			.map((entry) => entry.name)
 			.sort((a, b) => a.localeCompare(b));
 
-		console.log('[GeoJSON diagnostic] matched:', files);
+		//console.log('[GeoJSON diagnostic] matched:', files);
 	} catch (error) {
 		console.error('[GeoJSON diagnostic] directory read failed:', error);
 
