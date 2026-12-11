@@ -15,9 +15,10 @@
 		"node": ">=24"
 	},
 	"scripts": {
-		"dev": "node scripts/copy-cesium.mjs && vite dev",
+        "dev": "vite dev",
+        "build": "vite build",
+        "copy:cesium": "node scripts/copy-cesium.mjs"
 		"plantmap-sv": "tsx bin/plantmap-sv.js",
-		"build": "node scripts/copy-cesium.mjs && vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
