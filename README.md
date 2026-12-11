@@ -16,6 +16,7 @@ See source code installation in the "Run from Source Code" section.
 Install
 
 ```bash
+npm config set allow-scripts esbuild --location=user
 npm install --global plantmap-sv
 ```
 
