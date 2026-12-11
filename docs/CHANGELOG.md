@@ -14,6 +14,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - add report group names to json
 - filenaming for exports based on report groupname available
 - dockerize
+- Plotting currently requires explicit IDCS tag identification, but in the future I would like to add a search and autocomplete feature.
 
 ---
 
