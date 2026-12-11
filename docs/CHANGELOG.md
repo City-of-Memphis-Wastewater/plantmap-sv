@@ -17,6 +17,15 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.19] – 2026-12-11
+
+### Changed:
+
+- Separate out npm run copy:cesium from dev and build.
+- Allow scripts set to false for three-geo.
+
+---
+
 ## [0.0.18] – 2026-12-10
 
 ### Changed:
