@@ -1,6 +1,6 @@
 # plantmap-sv
 
-A Cesium-based Svelte map app for visualizing geolocated live data from the Emerson Ovation EDS SOAP API.
+Plantmap-sv is a Cesium-based Svelte map app for visualizing live SCADA data from the Emerson Ovation EDS SOAP API. Administrators can also add GIS assets to their map.
 
 City of Memphis Wastewater is now self-hosting an instance of plantmap-sv, for T.E Maxson Wastewater Treatment Facility.
 
