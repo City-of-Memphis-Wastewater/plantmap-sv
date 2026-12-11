@@ -1,6 +1,5 @@
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 import { basename, extname, resolve } from 'node:path';
-import { homedir } from 'node:os';
 
 import { instance, demo } from './context.js';
 
