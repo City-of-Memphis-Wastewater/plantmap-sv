@@ -241,7 +241,7 @@ Use date ranges, or use the days attribute to create an easily clickable and reu
 
 ```text
 http://127.0.0.1:5173/plot?tags=M100FI,FI8001,M310LI&days=7
-http://127.0.0.1:5173//plot?tags=M100FI,FI8001,M310LI&start=10-01-26&end=10-08-26
+http://127.0.0.1:5173/plot?tags=M100FI,FI8001,M310LI&start=10-01-26&end=10-08-26
 http://127.0.0.1:5173/api/download?tags=M100FI,FI8001,M310LI&days=7&format=csv
 ```
 
