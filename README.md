@@ -212,11 +212,11 @@ Ensure the account running the application has appropriate permissions to access
 ## Dependencies
 
 - cesium
-- memphis-settings: https://github.com/City-of-Memphis-Wastewater/memphis-settings
 - three
 - three-geo
 - proj4
 - zod
+- memphis-settings: https://github.com/City-of-Memphis-Wastewater/memphis-settings
 
 ## Screenshot
 
@@ -256,7 +256,7 @@ If not running in dev on your local machine, change the IP address and the port 
 
 Because the `memphis-secret` module in the `memphis-settings` library uses a AES-256-GCM encrypted local database file in an app directory outside of the tracked source code repository, usage is cross-platform, even on systems without an OS-based keyring, like Termux.
 
-These `plantmap-sv` values are encrypted with `memphis-secret`:
+These `plantmap-sv` EDS and SMTP values are encrypted with `memphis-secret`:
 
 - eds/password
 - eds/username
