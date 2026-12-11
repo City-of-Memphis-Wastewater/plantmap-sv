@@ -17,6 +17,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.20] – 2026-12-11
+
+### Changed:
+
+- publish.yml, linked to npm
+
+---
+
 ## [0.0.19] – 2026-12-11
 
 ### Changed:
