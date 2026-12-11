@@ -17,7 +17,7 @@
 	"scripts": {
         "dev": "vite dev",
         "build": "vite build",
-        "copy:cesium": "node scripts/copy-cesium.mjs"
+        "copy:cesium": "node scripts/copy-cesium.mjs",
 		"plantmap-sv": "tsx bin/plantmap-sv.js",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync",
