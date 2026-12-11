@@ -9,7 +9,7 @@ import { bootstrapPlantMapConfig } from '../plantmap-sv/bootstrap.ts';
 import { loadPlantMapConfig } from '../plantmap-sv/config.ts';
 
 const packageJson = JSON.parse(
-    readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')
+	readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')
 ) as { version: string };
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -122,7 +122,7 @@ export function start(args: string[] = []) {
 
 	log('============================================================');
 	log('PlantMap starting');
-    log(`plantmap-sv version: ${packageJson.version}`);
+	log(`plantmap-sv version: ${packageJson.version}`);
 	log(`Node: ${process.version}`);
 	log(`Environment: ${dev ? 'development' : 'production'}`);
 	log(`Directory: ${projectDir}`);
