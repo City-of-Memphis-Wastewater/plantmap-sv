@@ -233,6 +233,20 @@ Self-hosted and configured instance of `plantmap-sv` for T.E. Maxson Wastewater 
 <img src="https://raw.githubusercontent.com/City-of-Memphis-Wastewater/plantmap-sv/main/assets/plantmap-plot-121026.png" width="900">
 </p>
 
+## URLs
+
+Downloading and plotting is made easily repeatable through the URL formats available. 
+
+Use date ranges, or use the days attribute to create an easily clickable URL that can be used regularly.
+
+```text
+http://127.0.0.1:5173/plot?tags=M100FI,FI8001,M310LI&days=7
+http://127.0.0.1:5173//plot?tags=M100FI,FI8001,M310LI&start=10-01-26&end=10-08-26
+http://127.0.0.1:5173/api/download?tags=M100FI,FI8001,M310LI&days=7&format=csv
+```
+
+If not running in dev on your local machine, change the IP address and the port to the production server instance of `plantmap-sv`.
+
 ## Source
 
 https://github.com/City-of-Memphis-Wastewater/plantmap-sv
