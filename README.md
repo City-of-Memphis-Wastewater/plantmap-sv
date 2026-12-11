@@ -10,6 +10,9 @@ Instead of traditional SCADA graphics that are often limited to a few expensive 
 
 ## Installation from npm
 
+**NOTICE: Installation from source code is currently recommended, rather than an npm installaton.**
+See source code installation in the "Run from Source Code" section.
+
 On most systems:
 
 ```bash
@@ -188,7 +191,22 @@ To work on the application itself:
 ```bash
 git clone https://github.com/City-of-Memphis-Wastewater/plantmap-sv.git
 cd plantmap-sv
+```
+
+Typically, a normal install is as expected:
+```bash
 npm install
+```
+
+However, in Windows, you must use the `--ignore-scripts` flag due to an issue with the `three-geo` dependency:
+
+```bash
+npm install --ignore-scripts
+```
+
+Run the development server.
+
+```
 npm run dev
 ```
 
