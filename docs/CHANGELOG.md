@@ -17,6 +17,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.24] – 2026-12-11
+
+### Added:
+
+- Logging for the CLI "plantmap-sv start" command to the ~/.plantmap-sv/log/ folder.
+
+---
+
 ## [0.0.23] – 2026-12-11
 
 ### Changed:
