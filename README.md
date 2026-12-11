@@ -13,16 +13,10 @@ Instead of traditional SCADA graphics that are often limited to a few expensive 
 **NOTICE: Installation from source code is currently recommended, rather than an npm installaton.**
 See source code installation in the "Run from Source Code" section.
 
-On most systems:
+Install
 
 ```bash
 npm install --global plantmap-sv
-```
-
-In PowerShell, use the `--ignore-scripts` flag to prevent a problematic Unix shell script that is packaged in the `three-geo` dependency.
-
-```pwsh
-npm install --global --ignore-scripts plantmap-sv
 ```
 
 Then, check and setup your instance.
@@ -193,16 +187,10 @@ git clone https://github.com/City-of-Memphis-Wastewater/plantmap-sv.git
 cd plantmap-sv
 ```
 
-Typically, a normal install is as expected:
+Install.
 
 ```bash
 npm install
-```
-
-However, in Windows, you must use the `--ignore-scripts` flag due to an issue with the `three-geo` dependency:
-
-```bash
-npm install --ignore-scripts
 ```
 
 Run the development server.
