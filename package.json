@@ -75,7 +75,7 @@
 		"zod": "^4.6.5"
 	},
 	"allowScripts": {
-		"esbuild@0.28.2": true
+		"esbuild": true
 	},
 	"overrides": {
 		"@tailwindcss/typography": {
