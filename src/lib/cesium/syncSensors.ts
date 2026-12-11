@@ -27,7 +27,25 @@ export function syncSensorEntities(
 		const entityId = `sensor-${sensor.id}`;
 		const entity = viewer.entities.getById(entityId);
 
-		const pos = CesiumModule.Cartesian3.fromDegrees(sensor.lon, sensor.lat, sensor.altitude ?? 15);
+		// Sensors without valid coordinates remain in telemetry,
+		// but cannot be represented as Cesium entities.
+		if (
+			!Number.isFinite(sensor.lat) ||
+			!Number.isFinite(sensor.lon) ||
+			sensor.lat! < -90 ||
+			sensor.lat! > 90 ||
+			sensor.lon! < -180 ||
+			sensor.lon! > 180
+		) {
+			if (entity) viewer.entities.remove(entity);
+			return;
+		}
+
+		const pos = CesiumModule.Cartesian3.fromDegrees(
+			sensor.lon!,
+			sensor.lat!,
+			Number.isFinite(sensor.altitude) ? sensor.altitude! : 15
+		);
 
 		// Build the label text independently of its visibility.
 		const labelText = [

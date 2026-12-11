@@ -3,9 +3,9 @@
 export interface SensorNode {
 	id: string;
 	name: string;
-	lat: number;
-	lon: number;
-	altitude?: number;
+	lat: number | null;
+	lon: number | null;
+	altitude?: number | null;
 	value: number | '-' | null;
 	unit?: string;
 	precision?: number;
