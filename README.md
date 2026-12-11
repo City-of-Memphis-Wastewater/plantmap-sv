@@ -240,7 +240,7 @@ Self-hosted and configured instance of `plantmap-sv` for T.E. Maxson Wastewater 
 
 Downloading and plotting is made easily repeatable through the URL formats available.
 
-Use date ranges, or use the days attribute to create an easily clickable and reusable URL.
+Use date ranges or use the days attribute to create an easily clickable and reusable URL.
 
 ```text
 http://127.0.0.1:5173/plot?tags=M100FI,FI8001,M310LI&days=7
