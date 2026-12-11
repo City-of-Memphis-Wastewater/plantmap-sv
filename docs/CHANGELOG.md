@@ -17,6 +17,13 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.23] – 2026-12-11
+
+### Changed:
+- Add explicit prepack to publish.yml
+
+---
+
 ## [0.0.22] – 2026-12-11
 
 ### Changed:
