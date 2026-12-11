@@ -12,16 +12,18 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - 2D status in Nav HUD
 - chart title and chart units
 - add report group names to json
-- filenaming for exorts based on report groupnof available
+- filenaming for exports based on report groupname available
 - dockerize
 
 ---
 
-## [0.0.18] – 2026-12-xx
+## [0.0.18] – 2026-12-10
 
 ### Changed:
 
 - Sharpen viewport graphics resolution in viewer instance.
+- Improve readme with npm installation, JSON example, plot and download URL information, more screenshots, and more.
+- Use differing colors for each geojson asset.
 
 ---
 
