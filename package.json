@@ -70,7 +70,7 @@
 		"proj4": "^2.22.0",
 		"tsx": "^4.23.15",
 		"three": "^0.186.1",
-		"three-geo": "github:City-of-Memphis-Wastewater/three-geo"
+		"three-geo": "github:City-of-Memphis-Wastewater/three-geo#v1.4.6-memphis.1",
 		"zod": "^4.6.5"
 	},
 	"allowScripts": {
