@@ -250,6 +250,53 @@ http://127.0.0.1:5173/api/download?tags=M100FI,FI8001,M310LI&days=7&format=csv
 
 If not running in dev on your local machine, change the IP address and the port to the production server instance of `plantmap-sv`.
 
+## Security
+
+`plantmap-sv` uses [memphis-setting](https://github.com/City-of-Memphis-Wastewater/memphis-settings) to secure passwords and other values.
+
+Because the `memphis-secret` module in the `memphis-settings` library uses a AES-256-GCM encrypted local database file in an app directory outside of the tracked source code repository, usage is cross-platform, even on systems without an OS-based keyring, like Termux.
+
+These `plantmap-sv` values are encrypted with `memphis-secret`:
+
+- eds/password
+- eds/username
+- email/send-address
+- email/send-password
+
+These `plantmap-sv` values are stored plain-text with `memphis-config`:
+
+```json
+{
+  "eds": {
+    "protocol": "http://",
+    "host": "redacted",
+    "soapPort": 43080,
+    "iessSuffix": ".UNIT0@NET0",
+    "tabularMaxPolls": 20,
+    "tabularPollTimeoutMs": 1000,
+    "debug": false
+  },
+  "email": {
+    "smtp-host": "smtp.gmail.com",
+    "smtp-port": 587,
+    "smtp-security": "starttls"
+  },
+  "appServer": {
+    "host": "redacted",
+    "devPort": 5173,
+    "prodPort": 4000,
+    "debug": false
+  },
+  "site": {
+    "longitude": -90.155655,
+    "latitude": 35.071202,
+    "cameraAltitude": 1100
+  }
+}
+```
+
+Please keep IP addresses and passwords private.
+
 ## Source
 
 https://github.com/City-of-Memphis-Wastewater/plantmap-sv
