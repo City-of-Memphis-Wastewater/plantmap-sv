@@ -33,7 +33,7 @@ export async function loadGeoJSON(): Promise<GeoJSONLayer[]> {
 			directory: instance.geojson
 		});
 
-        await mkdir(instance.geojson, { recursive: true });
+		await mkdir(instance.geojson, { recursive: true });
 		const entries = await readdir(instance.geojson, { withFileTypes: true });
 
 		console.log(
