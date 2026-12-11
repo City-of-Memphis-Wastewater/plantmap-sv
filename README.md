@@ -10,8 +10,21 @@ Instead of traditional SCADA graphics that are often limited to a few expensive 
 
 ## Installation from npm
 
+On most systems:
+
 ```bash
 npm install --global plantmap-sv
+```
+
+In PowerShell, use the `--ignore-scripts` flag to prevent a problematic Unix shell script that is packaged in the `three-geo` dependency.
+
+```pwsh
+npm install --global --ignore-scripts plantmap-sv
+```
+
+Then, check and setup your instance.
+
+```bash
 plantmap-sv --version
 plantmap-sv --help
 plantmap-sv setup
