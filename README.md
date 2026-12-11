@@ -127,7 +127,7 @@ Available commands:
 | `secret`   | List secrets stored in the application directory.                                    |
 | `config`   | List configuration values stored in the application directory.                       |
 | `status`   | Query the configured application's status endpoint.                                  |
-| `email`    | Send a file to a configured recipient using Gmail settings.                          |
+| `email`    | Send a file to a configured recipient using SMTP settings.                           |
 | `report`   | Run configured data downloads and email the resulting attachments.                   |
 | `help`     | Display CLI usage information.                                                       |
 
