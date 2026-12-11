@@ -267,31 +267,31 @@ These `plantmap-sv` values are stored plain-text with `memphis-config`:
 
 ```json
 {
-  "eds": {
-    "protocol": "http://",
-    "host": "redacted",
-    "soapPort": 43080,
-    "iessSuffix": ".UNIT0@NET0",
-    "tabularMaxPolls": 20,
-    "tabularPollTimeoutMs": 1000,
-    "debug": false
-  },
-  "email": {
-    "smtp-host": "smtp.gmail.com",
-    "smtp-port": 587,
-    "smtp-security": "starttls"
-  },
-  "appServer": {
-    "host": "redacted",
-    "devPort": 5173,
-    "prodPort": 4000,
-    "debug": false
-  },
-  "site": {
-    "longitude": -90.155655,
-    "latitude": 35.071202,
-    "cameraAltitude": 1100
-  }
+	"eds": {
+		"protocol": "http://",
+		"host": "redacted",
+		"soapPort": 43080,
+		"iessSuffix": ".UNIT0@NET0",
+		"tabularMaxPolls": 20,
+		"tabularPollTimeoutMs": 1000,
+		"debug": false
+	},
+	"email": {
+		"smtp-host": "smtp.gmail.com",
+		"smtp-port": 587,
+		"smtp-security": "starttls"
+	},
+	"appServer": {
+		"host": "redacted",
+		"devPort": 5173,
+		"prodPort": 4000,
+		"debug": false
+	},
+	"site": {
+		"longitude": -90.155655,
+		"latitude": 35.071202,
+		"cameraAltitude": 1100
+	}
 }
 ```
 
