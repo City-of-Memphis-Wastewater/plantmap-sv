@@ -1,5 +1,6 @@
 // src/lib/cli/start.ts
-
+import { createWriteStream, mkdirSync } from 'node:fs';
+import os from 'node:os';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -88,6 +89,42 @@ export function start(args: string[] = []) {
 		portOverride ??
 		String(dev ? plantMapConfig.appServer.devPort : plantMapConfig.appServer.prodPort);
 
+	// Create startup log
+	const logDir = path.join(os.homedir(), '.plantmap-sv', 'log');
+	mkdirSync(logDir, { recursive: true });
+
+	const timestamp = new Date()
+		.toISOString()
+		.replace(/:/g, '-')
+		.replace(/\.\d{3}Z$/, '');
+
+	const logPath = path.join(logDir, `start-${timestamp}.log`);
+	const logStream = createWriteStream(logPath, { flags: 'a' });
+
+	let logClosed = false;
+
+	const log = (message: string) => {
+		const line = `[${new Date().toISOString()}] ${message}\n`;
+		process.stdout.write(line);
+		logStream.write(line);
+	};
+
+	const closeLog = () => {
+		if (!logClosed) {
+			logClosed = true;
+			logStream.end();
+		}
+	};
+
+	log('============================================================');
+	log('PlantMap starting');
+	log(`Node: ${process.version}`);
+	log(`Environment: ${dev ? 'development' : 'production'}`);
+	log(`Directory: ${projectDir}`);
+	log(`Port: ${port}`);
+	log(`Log file: ${logPath}`);
+	log('============================================================');
+
 	const child = dev
 		? spawn('npm', ['run', 'dev', '--', '--port', port], {
 				cwd: projectDir,
@@ -96,7 +133,7 @@ export function start(args: string[] = []) {
 					NODE_ENV: 'development',
 					PORT: port
 				},
-				stdio: 'inherit',
+				stdio: ['inherit', 'pipe', 'pipe'],
 				shell: process.platform === 'win32'
 			})
 		: spawn(process.execPath, [path.join(projectDir, 'build/index.js')], {
@@ -106,15 +143,32 @@ export function start(args: string[] = []) {
 					NODE_ENV: 'production',
 					PORT: port
 				},
-				stdio: 'inherit'
+				stdio: ['inherit', 'pipe', 'pipe']
 			});
 
-	child.on('error', (error) => {
-		console.error(`Failed to start PlantMap: ${error.message}`);
-		process.exitCode = 1;
+	child.stdout?.on('data', (data: Buffer) => {
+		process.stdout.write(data);
+		logStream.write(data);
 	});
 
-	child.on('exit', (code) => {
+	child.stderr?.on('data', (data: Buffer) => {
+		process.stderr.write(data);
+		logStream.write(data);
+	});
+
+	child.on('error', (error) => {
+		log(`Failed to start PlantMap: ${error.message}`);
+		process.exitCode = 1;
+		closeLog();
+	});
+
+	child.on('exit', (code, signal) => {
+		log(`PlantMap stopped. Exit code: ${code}; signal: ${signal}`);
 		process.exitCode = code ?? 1;
+		closeLog();
+	});
+
+	logStream.on('error', (error) => {
+		process.stderr.write(`PlantMap logging error: ${error.message}\n`);
 	});
 }
