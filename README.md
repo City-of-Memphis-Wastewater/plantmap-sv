@@ -187,10 +187,11 @@ git clone https://github.com/City-of-Memphis-Wastewater/plantmap-sv.git
 cd plantmap-sv
 ```
 
-Install.
+Install and ensure cesium assets.
 
 ```bash
 npm install
+npm run copy:cesium
 ```
 
 Run the development server.
