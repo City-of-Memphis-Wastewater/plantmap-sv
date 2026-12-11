@@ -17,6 +17,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.21] – 2026-12-11
+
+### Changed:
+
+- prepack with copy:cesium
+
+---
+
 ## [0.0.20] – 2026-12-11
 
 ### Changed:
