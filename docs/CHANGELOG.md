@@ -17,6 +17,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.26] – 2026-12-11
+
+### Changed:
+
+- Allow lat and lon to be null. They will still show in the telemetry HUD but not the map.
+
+---
+
 ## [0.0.25] – 2026-12-11
 
 ### Added:
