@@ -75,7 +75,6 @@
 		"zod": "^4.6.5"
 	},
 	"allowScripts": {
-		"three-geo@1.4.5": false,
 		"esbuild@0.28.2": true
 	},
 	"overrides": {
