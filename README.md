@@ -194,6 +194,7 @@ cd plantmap-sv
 ```
 
 Typically, a normal install is as expected:
+
 ```bash
 npm install
 ```
