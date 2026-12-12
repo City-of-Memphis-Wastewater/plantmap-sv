@@ -70,8 +70,9 @@ Use the example configuration distributed with PlantMap as a reference for defin
 ```
 
 Each sensor associates its geographic location with its corresponding Emerson Ovation IDCS tag and other metadata.
+If a null value is provided for location, the value will shoe in the Telemetry HUD but not on the map.
 
-The value atrribute is the default fallback value if the ED API call is unsuccessful.
+The value atrribute is the default fallback value if the EDS API call is unsuccessful.
 
 Ideally in the future more of the point configuration can be pulled from the Ovation system.
 **Do not modify the bundled demo configuration** at `static/instance/demo/sensors/sensors.json` to represent your plant. Use `~/.plantmap-sv/instance/sensors/sensors.json`, which takes precedence.
