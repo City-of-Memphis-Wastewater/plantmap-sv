@@ -94,8 +94,6 @@ This application is made to work smoothly with an existing Emerson Ovation EDS s
 
 Configure the EDS connection and other application settings through the PlantMap setup process.
 
-This application uses http protocol, not https.
-
 ## Running PlantMap
 
 The CLI can be used to run a local development instance or start the production application.
@@ -267,12 +265,10 @@ Downloading and plotting is made easily repeatable through the URL formats avail
 Use date ranges or use the days attribute to create an easily clickable and reusable URL.
 
 ```text
-http://127.0.0.1:5173/plot?tags=M100FI,FI8001,M310LI&days=7
-http://127.0.0.1:5173/plot?tags=M100FI,FI8001,M310LI&start=10-01-26&end=10-08-26
-http://127.0.0.1:5173/api/download?tags=M100FI,FI8001,M310LI&days=7&format=csv
+{protocol}://{host}:{port}/plot?tags=M100FI,FI8001,M310LI&days=7
+{protocol}://{host}:{port}/plot?tags=M100FI,FI8001,M310LI&start=10-01-26&end=10-08-26
+{protocol}://{host}:{port}/api/download?tags=M100FI,FI8001,M310LI&days=7&format=csv
 ```
-
-If not running in dev on your local machine, change the IP address and the port to the production server instance of `plantmap-sv`.
 
 ## Security
 
@@ -292,7 +288,7 @@ These `plantmap-sv` values are stored plain-text with `memphis-config`:
 ```json
 {
 	"eds": {
-		"protocol": "http://",
+		"protocol": "redacted",
 		"host": "redacted",
 		"soapPort": 43080,
 		"iessSuffix": ".UNIT0@NET0",
