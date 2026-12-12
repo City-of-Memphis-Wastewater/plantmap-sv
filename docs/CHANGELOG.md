@@ -18,6 +18,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.27] – 2026-12-12
+
+### Changed:
+
+- Redact sensitive information from the README.
+
+---
+
 ## [0.0.26] – 2026-12-11
 
 ### Changed:
