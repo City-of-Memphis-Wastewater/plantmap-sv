@@ -291,7 +291,7 @@ These `plantmap-sv` values are stored plain-text with `memphis-config`:
 		"protocol": "redacted",
 		"host": "redacted",
 		"soapPort": 43080,
-		"iessSuffix": ".UNIT0@NET0",
+		"iessSuffix": "redacted",
 		"tabularMaxPolls": 20,
 		"tabularPollTimeoutMs": 1000,
 		"debug": false
@@ -308,11 +308,22 @@ These `plantmap-sv` values are stored plain-text with `memphis-config`:
 		"debug": false
 	},
 	"site": {
-		"longitude": -90.155655,
-		"latitude": 35.071202,
+		"longitude": -90.0,
+		"latitude": 35.0,
 		"cameraAltitude": 1100
 	}
 }
+```
+
+Setup secrets and config using `npx plantmap-sv setup`.
+
+Plaintext config can be edited directly.
+
+Edit and investigate secrets like this:
+
+```
+npx memphis-settings --app-dir "~/.plantmap-sv" secret list
+npx memphis-settings --app-dir "~/.plantmap-sv" secret --help
 ```
 
 Please keep IP addresses and passwords private.
