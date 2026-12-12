@@ -47,9 +47,9 @@ Use the example configuration distributed with PlantMap as a reference for defin
 	"M100FI": {
 		"id": "M100FI",
 		"name": "Plant Influent",
-		"lat": 35.071853,
-		"lon": -90.154216,
-		"altitude": -12,
+		"lat": null,
+		"lon": null,
+		"altitude": null,
 		"value": 66.7,
 		"unit": "MGD",
 		"precision": 2,
@@ -58,9 +58,9 @@ Use the example configuration distributed with PlantMap as a reference for defin
 	"FI8001": {
 		"id": "FI8001",
 		"name": "Plant Effluent",
-		"lat": 35.071363,
-		"lon": -90.160027,
-		"altitude": 4,
+		"lat": null,
+		"lon": null,
+		"altitude": null,
 		"value": 55.4,
 		"unit": "MGD",
 		"precision": 2,
@@ -120,7 +120,9 @@ plantmap-sv start
 
 The production server uses the configured application settings and listens on its configured port.
 
-The server can be hosted on a dedicated machine within your facility's network, making PlantMap available to other authorized devices. It is recommended that this application is run on the EDS server itself as an additional service.
+The server can be hosted on a dedicated machine within your facility's network, making PlantMap available to other authorized devices.
+
+PlantMap can be hosted on a dedicated facility server with appropriately restricted network access to the EDS server. Deployment should follow the facility's OT network segmentation and security requirements.
 
 ## Command-Line Interface
 
