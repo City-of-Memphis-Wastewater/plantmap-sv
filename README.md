@@ -74,7 +74,7 @@ Each sensor associates its geographic location with its corresponding Emerson Ov
 The value atrribute is the default fallback value if the ED API call is unsuccessful.
 
 Ideally in the future more of the point configuration can be pulled from the Ovation system.
-**Do not modify the bundled demo configuration** at `static/instance/demo/sensors/sensors.json` to represent your plant.
+**Do not modify the bundled demo configuration** at `static/instance/demo/sensors/sensors.json` to represent your plant. Use `~/.plantmap-sv/instance/sensors/sensors.json`, which takes precedence.
 
 ### GeoJSON Assets
 
