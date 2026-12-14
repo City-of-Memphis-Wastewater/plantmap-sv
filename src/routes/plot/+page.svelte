@@ -14,7 +14,7 @@
 		DEFAULT_TAGS,
 		DEFAULT_DAYS,
 		DEFAULT_DATAPOINT_COUNT,
-		DEFAULT_FUNCTION_TYPE,
+		DEFAULT_SMOOTHING_FUNCTION_TYPE,
 		MAX_TAGS,
 		MAX_DAYS,
 		MAX_DATAPOINT_COUNT,
@@ -50,7 +50,7 @@
 	let windowDays = $state<string | number>('');
 	let datapointCount = $state<string | number>(String(DEFAULT_DATAPOINT_COUNT));
 	let secondsBetweenPoints = $state<string | number>('');
-	let functionType = $state(DEFAULT_FUNCTION_TYPE);
+	let functionType = $state(DEFAULT_SMOOTHING_FUNCTION_TYPE);
 
 	// Request state
 	let loading = $state(false);
@@ -308,7 +308,7 @@
 				secondsBetweenPoints =
 					options.secondsBetweenPoints === undefined ? '' : String(options.secondsBetweenPoints);
 
-				functionType = options.functionType ?? DEFAULT_FUNCTION_TYPE;
+				functionType = options.functionType ?? DEFAULT_SMOOTHING_FUNCTION_TYPE;
 
 				shouldAutoLoad = true;
 			} catch (error) {

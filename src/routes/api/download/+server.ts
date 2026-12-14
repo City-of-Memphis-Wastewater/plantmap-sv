@@ -3,7 +3,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import type { DownloadFormat } from '#lib/download/context.js';
 
-import { DEFAULT_FUNCTION_TYPE, SECONDS_PER_DAY } from '#lib/plot/context.js';
+import { DEFAULT_SMOOTHING_FUNCTION_TYPE, SECONDS_PER_DAY } from '#lib/plot/context.js';
 import { SUPPORTED_DOWNLOAD_FORMATS, DEFAULT_DOWNLOAD_FORMAT } from '#lib/download/context.js';
 
 import { parsePlotUrl } from '#lib/plot/url.js';
@@ -86,7 +86,7 @@ export const GET: RequestHandler = async ({ url }) => {
 		);
 	}
 
-	const functionType = options.functionType ?? DEFAULT_FUNCTION_TYPE;
+	const functionType = options.functionType ?? DEFAULT_SMOOTHING_FUNCTION_TYPE;
 
 	try {
 		// ---

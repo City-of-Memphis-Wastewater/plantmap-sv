@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 
 import { parsePlotUrl } from '#lib/plot/url.js';
 import { resolveTimeAspects } from '#lib/plot/resolve-time.js';
-import { DEFAULT_FUNCTION_TYPE } from '#lib/plot/context.js';
+import { DEFAULT_SMOOTHING_FUNCTION_TYPE } from '#lib/plot/context.js';
 
 import { preparePlot } from '#lib/plot/prepare.js';
 
@@ -32,7 +32,7 @@ export const GET: RequestHandler = async ({ url }) => {
 		);
 	}
 
-	const functionType = options.functionType ?? DEFAULT_FUNCTION_TYPE;
+	const functionType = options.functionType ?? DEFAULT_SMOOTHING_FUNCTION_TYPE;
 
 	try {
 		const plot = await preparePlot(options, timeAspects, functionType);
