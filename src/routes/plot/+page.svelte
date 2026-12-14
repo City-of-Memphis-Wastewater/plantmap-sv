@@ -19,7 +19,7 @@
 		MAX_DAYS,
 		MAX_DATAPOINT_COUNT,
 		MAX_SECONDS_BETWEEN_POINTS,
-		SUPPORTED_FUNCTION_TYPES,
+		SUPPORTED_SMOOTHING_FUNCTION_TYPES,
 		PLOT_API_PATH,
 		PLOT_PAGE_PATH
 	} from '#lib/plot/context.js';
@@ -458,7 +458,7 @@
 				<div class="field">
 					<label for="function">Aggregation</label>
 					<select id="function" bind:value={functionType}>
-						{#each SUPPORTED_FUNCTION_TYPES as supportedFunction (supportedFunction)}
+						{#each SUPPORTED_SMOOTHING_FUNCTION_TYPES as supportedFunction (supportedFunction)}
 							<option value={supportedFunction}>
 								{supportedFunction === 'VALUE' ? 'Value' : supportedFunction}
 							</option>

@@ -12,7 +12,10 @@ export const DEFAULT_TAGS = ['M100FI'];
 export const DEFAULT_DAYS = 2;
 export const DEFAULT_DATAPOINT_COUNT = 400;
 export const DEFAULT_SECONDS_BETWEEN_POINTS = 60;
+
+// EDS API value
 export const DEFAULT_SMOOTHING_FUNCTION_TYPE = 'VALUE';
+export const SUPPORTED_SMOOTHING_FUNCTION_TYPES = ['AVG', 'VALUE'] as const;
 
 // Input limits
 export const MAX_TAGS = 25;
@@ -28,10 +31,6 @@ export const NICE_SAMPLING_INTERVALS = [
 	1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 14_400, 28_800, 86_400
 ] as const;
 
-// Aggregation function validation
-export const VALID_FUNCTION_TYPE = /^[A-Z][A-Z0-9_]{0,19}$/;
-
-export const SUPPORTED_FUNCTION_TYPES = ['AVG', 'VALUE'] as const;
 
 // API and page paths
 export const PLOT_PAGE_PATH = '/plot';
