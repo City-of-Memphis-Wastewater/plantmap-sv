@@ -70,7 +70,7 @@ Use the example configuration distributed with PlantMap as a reference for defin
 ```
 
 Each sensor associates its geographic location with its corresponding Emerson Ovation IDCS tag and other metadata.
-If a null value is provided for location, the value will shoe in the Telemetry HUD but not on the map.
+If a null value is provided for location, the value will show in the Telemetry HUD but not on the map.
 
 The value atrribute is the default fallback value if the EDS API call is unsuccessful.
 
