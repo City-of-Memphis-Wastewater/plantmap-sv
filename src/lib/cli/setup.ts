@@ -51,6 +51,14 @@ export async function setup() {
 		'Ovation EDS SOAP API port'
 	);
 
+    const edsSoapPortHttps = validatePort(
+		await number({
+			message: 'Ovation EDS SOAP API HTTPS port:',
+			default: (config.value('eds', 'soapPortHttps') as number | undefined) ?? 43083
+		}),
+		'Ovation EDS SOAP API HTTPS port'
+	);
+
 	const existingEdsUsername = secret.value('eds', 'username');
 	const existingEdsPassword = secret.value('eds', 'password');
 
@@ -158,6 +166,8 @@ export async function setup() {
 	config.setValue('eds', 'host', edsHost, { overwrite: true });
 
 	config.setValue('eds', 'soapPort', edsSoapPort, { overwrite: true });
+
+	config.setValue('eds', 'soapPortHttps', edsSoapPortHttps, { overwrite: true });
 
 	if (edsUsername !== '') {
 		secret.initializeVault();
