@@ -51,7 +51,7 @@ export async function setup() {
 		'Ovation EDS SOAP API port'
 	);
 
-    const edsSoapPortHttps = validatePort(
+	const edsSoapPortHttps = validatePort(
 		await number({
 			message: 'Ovation EDS SOAP API HTTPS port:',
 			default: (config.value('eds', 'soapPortHttps') as number | undefined) ?? 43083

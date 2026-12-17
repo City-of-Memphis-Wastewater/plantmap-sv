@@ -31,7 +31,6 @@ export const NICE_SAMPLING_INTERVALS = [
 	1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 14_400, 28_800, 86_400
 ] as const;
 
-
 // API and page paths
 export const PLOT_PAGE_PATH = '/plot';
 export const PLOT_API_PATH = '/api/plot';
