@@ -81,7 +81,9 @@
 		//        type: typeof sensor.value
 		//    }))
 		//);
-		const visibleSensors = telemetryStore.sensors.filter((sensor) => sensor.hidden !== true);
+		const visibleSensors = Object.fromEntries(
+			Object.entries(telemetryStore.sensors).filter(([, sensor]) => sensor.hidden !== true)
+		);
 
 		syncSensorEntities(viewer, CesiumModule, visibleSensors, showSensorLabels, showSensorValues);
 	});
