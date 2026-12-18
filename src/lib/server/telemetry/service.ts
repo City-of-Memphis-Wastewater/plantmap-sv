@@ -85,8 +85,8 @@ class TelemetryService {
 		// mistaken for an EDS connection failure.
 		const sensorMap = await this.loadSensorMap();
 		const sensorIds = Object.values(sensorMap)
-            .filter((sensor) => sensor.placeholder !== true)
-            .map((sensor) => sensor.id);
+			.filter((sensor) => sensor.placeholder !== true)
+			.map((sensor) => sensor.id);
 
 		if (sensorIds.length === 0) {
 			this.snapshot = {
@@ -104,33 +104,33 @@ class TelemetryService {
 		try {
 			const client = getEdsClient();
 			const liveData = await client.points.getRegex(sensorIds);
-            const sensors: SensorNode[] = Object.entries(sensorMap).map(([id, config]) => {
-                if (config.placeholder === true) {
-                    return {
-                        ...config,
-                        value: '-',
-                        status: 'warning'
-                    };
-                }
+			const sensors: SensorNode[] = Object.entries(sensorMap).map(([id, config]) => {
+				if (config.placeholder === true) {
+					return {
+						...config,
+						value: '-',
+						status: 'warning'
+					};
+				}
 
-                const point = liveData[`${id}${client.iessSuffix}`];
+				const point = liveData[`${id}${client.iessSuffix}`];
 
-                if (point?.value == null) {
-                    return {
-                        ...config,
-                        value: '-',
-                        status: 'warning'
-                    };
-                }
+				if (point?.value == null) {
+					return {
+						...config,
+						value: '-',
+						status: 'warning'
+					};
+				}
 
-                const precision = config.precision ?? 2;
+				const precision = config.precision ?? 2;
 
-                return {
-                    ...config,
-                    value: Number(point.value.toFixed(precision)),
-                    status: 'normal'
-                };
-            });
+				return {
+					...config,
+					value: Number(point.value.toFixed(precision)),
+					status: 'normal'
+				};
+			});
 
 			this.snapshot = {
 				success: true,

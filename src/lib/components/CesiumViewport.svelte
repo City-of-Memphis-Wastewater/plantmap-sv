@@ -81,14 +81,9 @@
 		//        type: typeof sensor.value
 		//    }))
 		//);
+		const visibleSensors = telemetryStore.sensors.filter((sensor) => sensor.hidden !== true);
 
-		syncSensorEntities(
-			viewer,
-			CesiumModule,
-			telemetryStore.sensors,
-			showSensorLabels,
-			showSensorValues
-		);
+		syncSensorEntities(viewer, CesiumModule, visibleSensors, showSensorLabels, showSensorValues);
 	});
 
 	function handleSwitchBasemap(type: 'satellite' | 'streets') {
