@@ -9,6 +9,8 @@ export interface SensorNode {
 	value: number | '-' | null;
 	unit?: string;
 	precision?: number;
+    hidden?: boolean;
+    placeholder?: boolean;
 	status: 'normal' | 'warning' | 'alarm' | 'missing';
 }
 

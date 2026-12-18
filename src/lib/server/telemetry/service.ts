@@ -84,7 +84,9 @@ class TelemetryService {
 		// Configuration errors are reported by pollLoop instead of being
 		// mistaken for an EDS connection failure.
 		const sensorMap = await this.loadSensorMap();
-		const sensorIds = Object.keys(sensorMap);
+		const sensorIds = Object.values(sensorMap)
+            .filter((sensor) => sensor.placeholder !== true)
+            .map((sensor) => sensor.id);
 
 		if (sensorIds.length === 0) {
 			this.snapshot = {
