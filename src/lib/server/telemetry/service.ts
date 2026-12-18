@@ -104,28 +104,33 @@ class TelemetryService {
 		try {
 			const client = getEdsClient();
 			const liveData = await client.points.getRegex(sensorIds);
+            const sensors: SensorNode[] = Object.entries(sensorMap).map(([id, config]) => {
+                if (config.placeholder === true) {
+                    return {
+                        ...config,
+                        value: '-',
+                        status: 'warning'
+                    };
+                }
 
-			const sensors: SensorNode[] = Object.entries(sensorMap).map(([id, config]) => {
-				const point = liveData[`${id}${client.iessSuffix}`];
+                const point = liveData[`${id}${client.iessSuffix}`];
 
-				// Ignore quality for now. Only a missing point or value
-				// should result in a placeholder.
-				if (point?.value == null) {
-					return {
-						...config,
-						value: '-',
-						status: 'warning'
-					};
-				}
+                if (point?.value == null) {
+                    return {
+                        ...config,
+                        value: '-',
+                        status: 'warning'
+                    };
+                }
 
-				const precision = config.precision ?? 2;
+                const precision = config.precision ?? 2;
 
-				return {
-					...config,
-					value: Number(point.value.toFixed(precision)),
-					status: 'normal'
-				};
-			});
+                return {
+                    ...config,
+                    value: Number(point.value.toFixed(precision)),
+                    status: 'normal'
+                };
+            });
 
 			this.snapshot = {
 				success: true,
