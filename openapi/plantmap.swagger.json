@@ -1,0 +1,182 @@
+
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "PlantMap API",
+    "description": "PlantMap-SV HTTP API for system status and telemetry exports.",
+    "version": "1.0.0"
+  },
+  "host": "172.19.4.127:4000",
+  "basePath": "/api",
+  "schemes": [
+    "http"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/status": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get System Status",
+        "description": "Returns PlantMap server status and protocol version.",
+        "operationId": "GetStatus",
+        "responses": {
+          "200": {
+            "description": "PlantMap server status.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "protocolVersion": {
+                  "type": "integer",
+                  "description": "PlantMap API protocol version."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/download": {
+      "get": {
+        "tags": [
+          "Telemetry"
+        ],
+        "summary": "Download Telemetry",
+        "description": "Exports historical telemetry as CSV, JSON, or SVG. Tags are supplied as a comma-separated list of IDCS identifiers.",
+        "operationId": "DownloadTelemetry",
+        "produces": [
+          "text/csv",
+          "application/json",
+          "image/svg+xml"
+        ],
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "csv",
+              "json",
+              "svg"
+            ],
+            "description": "Export format. If omitted, the server uses its configured default."
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Comma-separated IDCS tag identifiers. Example: M135FI,M100FI."
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Start timestamp. Must be parseable as a date by the server."
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "End timestamp. Must be parseable as a date by the server."
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "Historical window in days. Must be positive and within the configured maximum."
+          },
+          {
+            "name": "datapointCount",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Requested number of datapoints. Must be a positive integer within the configured maximum."
+          },
+          {
+            "name": "secondsBetweenPoints",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Sampling interval in seconds. Must be a positive integer within the configured maximum."
+          },
+          {
+            "name": "function",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,19}$",
+            "description": "EDS aggregation function identifier."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Telemetry export file. Content type depends on the requested format. The response includes a Content-Disposition filename.",
+            "schema": {
+              "type": "file"
+            },
+            "headers": {
+              "Content-Disposition": {
+                "type": "string",
+                "description": "Attachment filename."
+              },
+              "X-PlantMap-Window-Days": {
+                "type": "string",
+                "description": "Resolved historical window in days."
+              },
+              "X-PlantMap-Sampling-Seconds": {
+                "type": "string",
+                "description": "Resolved sampling interval in seconds."
+              },
+              "X-PlantMap-Function": {
+                "type": "string",
+                "description": "Resolved aggregation function."
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request parameters.",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "501": {
+            "description": "Requested functionality is not implemented.",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "502": {
+            "description": "EDS telemetry request failed.",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "ApiError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
