@@ -25,6 +25,7 @@
 							"properties": {
 								"protocolVersion": {
 									"type": "integer",
+									"format": "int32",
 									"description": "PlantMap API protocol version."
 								}
 							}
